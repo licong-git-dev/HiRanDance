@@ -1,0 +1,233 @@
+<!--pages/teacher/checkin/checkin.wxml-->
+<view class="page-checkin">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="header-left">
+        <view class="header-title">课程签到</view>
+        <view class="header-desc">管理学生出勤记录</view>
+      </view>
+      <view class="header-actions">
+        <view class="action-btn" bindtap="showScanModal">
+          <text>📷</text>
+        </view>
+        <view class="action-btn" bindtap="exportRecord">
+          <text>📤</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 课程信息卡片 -->
+  <view class="course-card" wx:if="{{scheduleInfo}}">
+    <view class="course-icon gradient-pink">
+      <text>{{scheduleInfo.course_icon || '💃'}}</text>
+    </view>
+    <view class="course-info">
+      <view class="course-title">{{scheduleInfo.course_title}}</view>
+      <view class="course-meta">
+        <view class="meta-item">
+          <text class="meta-icon">📅</text>
+          <text>{{scheduleInfo.date}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-icon">🕐</text>
+          <text>{{scheduleInfo.start_time}} - {{scheduleInfo.end_time}}</text>
+        </view>
+        <view class="meta-item">
+          <text class="meta-icon">📍</text>
+          <text>{{scheduleInfo.location}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 签到统计 -->
+  <view class="stats-section">
+    <view class="stats-grid">
+      <view class="stat-card checked" bindtap="onFilterChange" data-type="checked">
+        <view class="stat-value">{{checkedCount}}</view>
+        <view class="stat-label">已签到</view>
+        <view class="stat-icon-bg">✓</view>
+      </view>
+      <view class="stat-card late" bindtap="onFilterChange" data-type="late">
+        <view class="stat-value">{{lateCount}}</view>
+        <view class="stat-label">迟到</view>
+        <view class="stat-icon-bg">⏰</view>
+      </view>
+      <view class="stat-card unchecked" bindtap="onFilterChange" data-type="unchecked">
+        <view class="stat-value">{{totalCount - checkedCount - lateCount - absentCount}}</view>
+        <view class="stat-label">未签到</view>
+        <view class="stat-icon-bg">○</view>
+      </view>
+      <view class="stat-card absent" bindtap="onFilterChange" data-type="absent">
+        <view class="stat-value">{{absentCount}}</view>
+        <view class="stat-label">缺勤</view>
+        <view class="stat-icon-bg">✕</view>
+      </view>
+    </view>
+
+    <!-- 签到进度条 -->
+    <view class="progress-section">
+      <view class="progress-info">
+        <text class="progress-text">签到进度</text>
+        <text class="progress-num">{{checkedCount + lateCount}}/{{totalCount}}</text>
+      </view>
+      <view class="progress-bar-wrap">
+        <view class="progress-bar checked-bar" style="width: {{totalCount > 0 ? (checkedCount / totalCount * 100) : 0}}%"></view>
+        <view class="progress-bar late-bar" style="width: {{totalCount > 0 ? (lateCount / totalCount * 100) : 0}}%; left: {{totalCount > 0 ? (checkedCount / totalCount * 100) : 0}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="quick-btn" bindtap="checkInAll">
+      <text class="quick-icon">✓✓</text>
+      <text>全部签到</text>
+    </view>
+    <view class="quick-btn" bindtap="sendReminder">
+      <text class="quick-icon">🔔</text>
+      <text>发送提醒</text>
+    </view>
+    <view class="quick-btn" bindtap="generateQRCode">
+      <text class="quick-icon">📱</text>
+      <text>签到码</text>
+    </view>
+    <view class="quick-btn danger" bindtap="finishCheckin">
+      <text class="quick-icon">🏁</text>
+      <text>结束签到</text>
+    </view>
+  </view>
+
+  <!-- 搜索和筛选 -->
+  <view class="filter-section">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索学生姓名或手机号"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+      />
+      <text class="search-clear" wx:if="{{searchKeyword}}" bindtap="clearSearch">✕</text>
+    </view>
+    <view class="filter-tabs">
+      <view class="filter-tab {{filterType === 'all' ? 'active' : ''}}" bindtap="onFilterChange" data-type="all">全部</view>
+      <view class="filter-tab {{filterType === 'checked' ? 'active' : ''}}" bindtap="onFilterChange" data-type="checked">已签</view>
+      <view class="filter-tab {{filterType === 'unchecked' ? 'active' : ''}}" bindtap="onFilterChange" data-type="unchecked">未签</view>
+      <view class="filter-tab {{filterType === 'late' ? 'active' : ''}}" bindtap="onFilterChange" data-type="late">迟到</view>
+      <view class="filter-tab {{filterType === 'absent' ? 'active' : ''}}" bindtap="onFilterChange" data-type="absent">缺勤</view>
+    </view>
+  </view>
+
+  <!-- 学生列表 -->
+  <view class="student-list" wx:if="{{!loading}}">
+    <view class="list-header">
+      <text class="list-title">学生名单</text>
+      <text class="list-count">{{filteredStudents.length}} 人</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredStudents.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">{{searchKeyword ? '未找到匹配的学生' : '暂无学生数据'}}</text>
+    </view>
+
+    <!-- 学生项 -->
+    <view
+      class="student-item {{item.status}}"
+      wx:for="{{filteredStudents}}"
+      wx:key="id"
+    >
+      <view class="student-left" bindtap="viewStudent" data-id="{{item.id}}">
+        <view class="student-avatar gradient-{{item.id % 5 === 0 ? 'pink' : item.id % 5 === 1 ? 'purple' : item.id % 5 === 2 ? 'blue' : item.id % 5 === 3 ? 'cyan' : 'orange'}}">
+          <text>{{item.name[0]}}</text>
+        </view>
+        <view class="student-info">
+          <view class="student-name-row">
+            <text class="student-name">{{item.name}}</text>
+            <view class="status-tag {{item.status}}">
+              <text wx:if="{{item.status === 'checked'}}">已签到</text>
+              <text wx:elif="{{item.status === 'late'}}">迟到</text>
+              <text wx:elif="{{item.status === 'absent'}}">缺勤</text>
+              <text wx:else>未签到</text>
+            </view>
+          </view>
+          <view class="student-meta">
+            <text class="student-phone">{{item.phone}}</text>
+            <text class="student-credits">剩余 {{item.credits_remaining}} 课时</text>
+          </view>
+          <view class="check-time-row" wx:if="{{item.checked_in}}">
+            <text class="check-time-label">签到时间:</text>
+            <text class="check-time-value">{{item.check_time}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="student-actions">
+        <!-- 签到按钮 -->
+        <view
+          class="checkin-btn {{item.checked_in ? 'checked' : ''}} {{item.status === 'absent' ? 'disabled' : ''}}"
+          bindtap="toggleCheckin"
+          data-id="{{item.id}}"
+        >
+          <text class="check-icon" wx:if="{{item.checked_in}}">✓</text>
+          <text class="check-icon" wx:elif="{{item.status === 'absent'}}">✕</text>
+        </view>
+
+        <!-- 更多操作 -->
+        <view class="more-actions">
+          <view
+            class="action-item absent-btn {{item.status === 'absent' ? 'active' : ''}}"
+            bindtap="markAbsent"
+            data-id="{{item.id}}"
+          >
+            <text>{{item.status === 'absent' ? '取消缺勤' : '缺勤'}}</text>
+          </view>
+          <view class="action-item call-btn" bindtap="callStudent" data-phone="{{item.phone}}">
+            <text>📞</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 扫码弹窗 -->
+  <view class="modal-mask" wx:if="{{showScanModal}}" bindtap="hideScanModal"></view>
+  <view class="modal-popup {{showScanModal ? 'show' : ''}}">
+    <view class="modal-header">
+      <text class="modal-title">扫码签到</text>
+      <text class="modal-close" bindtap="hideScanModal">✕</text>
+    </view>
+    <view class="modal-content">
+      <view class="scan-options">
+        <view class="scan-option" bindtap="scanQRCode">
+          <view class="scan-icon gradient-pink">
+            <text>📷</text>
+          </view>
+          <view class="scan-info">
+            <text class="scan-title">扫描学生码</text>
+            <text class="scan-desc">扫描学生出示的个人二维码完成签到</text>
+          </view>
+        </view>
+        <view class="scan-option" bindtap="generateQRCode">
+          <view class="scan-icon gradient-blue">
+            <text>📱</text>
+          </view>
+          <view class="scan-info">
+            <text class="scan-title">生成签到码</text>
+            <text class="scan-desc">生成课程签到码供学生扫码签到</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

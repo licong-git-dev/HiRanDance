@@ -1,0 +1,58 @@
+<!--pages/admin/settings/settings.wxml-->
+<view class="container">
+  <!-- 舞蹈室信息 -->
+  <view class="section">
+    <view class="section-title">舞蹈室信息</view>
+    <view class="info-card">
+      <view class="info-item">
+        <view class="info-label">名称</view>
+        <view class="info-value">{{settings.studioName}}</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">电话</view>
+        <view class="info-value">{{settings.phone}}</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">地址</view>
+        <view class="info-value">{{settings.address}}</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">营业时间</view>
+        <view class="info-value">{{settings.businessHours}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 角色切换 -->
+  <view class="section">
+    <view class="section-title">角色切换</view>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="switchToStudent">
+        <view class="menu-icon">👤</view>
+        <view class="menu-text">切换到学生视角</view>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view class="menu-item" bindtap="switchToTeacher">
+        <view class="menu-icon">👨‍🏫</view>
+        <view class="menu-text">切换到老师视角</view>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 系统信息 -->
+  <view class="section">
+    <view class="section-title">系统信息</view>
+    <view class="info-card">
+      <view class="info-item">
+        <view class="info-label">版本号</view>
+        <view class="info-value">v1.0.0</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+</view>

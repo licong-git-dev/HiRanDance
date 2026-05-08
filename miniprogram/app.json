@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/courses/courses",
+    "pages/membership/membership",
+    "pages/profile/profile",
+    "pages/course-detail/course-detail",
+    "pages/booking/booking",
+    "pages/my-bookings/my-bookings",
+    "pages/teacher/schedule/schedule",
+    "pages/teacher/students/students",
+    "pages/teacher/checkin/checkin",
+    "pages/teacher/income/income",
+    "pages/teacher/course-edit/course-edit",
+    "pages/teacher/profile/profile",
+    "pages/admin/dashboard/dashboard",
+    "pages/admin/users/users",
+    "pages/admin/courses/courses",
+    "pages/admin/finance/finance",
+    "pages/admin/settings/settings",
+    "pages/credits/credits",
+    "pages/teacher/student-detail/student-detail",
+    "pages/order-detail/order-detail",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1e293b",
+    "navigationBarTitleText": "Hi~燃舞舞",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0f172a"
+  },
+  "tabBar": {
+    "color": "#64748b",
+    "selectedColor": "#ec4899",
+    "backgroundColor": "#1e293b",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/courses/courses",
+        "text": "约课",
+        "iconPath": "images/tab-course.png",
+        "selectedIconPath": "images/tab-course-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

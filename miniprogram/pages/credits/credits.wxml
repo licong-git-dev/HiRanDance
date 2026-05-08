@@ -1,0 +1,192 @@
+<!--pages/credits/credits.wxml-->
+<view class="page-credits">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="header-title">我的课时</view>
+      <view class="header-desc">查看课时余额与消费明细</view>
+    </view>
+  </view>
+
+  <!-- 课时余额卡片 -->
+  <view class="balance-card">
+    <view class="balance-main">
+      <view class="balance-label">剩余课时</view>
+      <view class="balance-value">{{creditsInfo.balance || 0}}</view>
+      <view class="balance-unit">课时</view>
+    </view>
+    <view class="balance-stats">
+      <view class="balance-stat">
+        <view class="stat-value">{{creditsInfo.used || 0}}</view>
+        <view class="stat-label">已使用</view>
+      </view>
+      <view class="balance-divider"></view>
+      <view class="balance-stat">
+        <view class="stat-value">{{monthlyStats.used || 0}}</view>
+        <view class="stat-label">本月消费</view>
+      </view>
+      <view class="balance-divider"></view>
+      <view class="balance-stat">
+        <view class="stat-value expiring" wx:if="{{creditsInfo.expiringSoon > 0}}">{{creditsInfo.expiringSoon}}</view>
+        <view class="stat-value" wx:else>0</view>
+        <view class="stat-label">即将过期</view>
+      </view>
+    </view>
+    <!-- 过期提醒 -->
+    <view class="expiry-warning" wx:if="{{creditsInfo.expiringSoon > 0}}">
+      <text class="warning-icon">⚠️</text>
+      <text class="warning-text">{{creditsInfo.expiringSoon}}课时将于{{creditsInfo.expiryDate}}到期，请尽快使用</text>
+    </view>
+  </view>
+
+  <!-- 标签页切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'balance' ? 'active' : ''}}" bindtap="switchTab" data-tab="balance">
+      <text>课时概览</text>
+    </view>
+    <view class="tab-item {{currentTab === 'history' ? 'active' : ''}}" bindtap="switchTab" data-tab="history">
+      <text>消费明细</text>
+    </view>
+  </view>
+
+  <!-- 课时概览 -->
+  <view class="tab-content" wx:if="{{currentTab === 'balance'}}">
+    <!-- 使用统计 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-icon">📊</text>
+        <text class="section-title">使用统计</text>
+      </view>
+      <view class="stats-grid">
+        <view class="stat-card">
+          <view class="stat-icon gradient-pink">📅</view>
+          <view class="stat-info">
+            <view class="stat-num">{{monthlyStats.used || 0}}</view>
+            <view class="stat-text">本月消费</view>
+          </view>
+        </view>
+        <view class="stat-card">
+          <view class="stat-icon gradient-green">➕</view>
+          <view class="stat-info">
+            <view class="stat-num">{{monthlyStats.added || 0}}</view>
+            <view class="stat-text">本月到账</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 如何增加课时 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-icon">➕</text>
+        <text class="section-title">如何增加课时</text>
+      </view>
+      <view class="add-credits-card">
+        <view class="add-step">
+          <view class="step-num">1</view>
+          <view class="step-content">
+            <view class="step-title">联系门店</view>
+            <view class="step-desc">拨打电话或到店咨询课时套餐</view>
+          </view>
+        </view>
+        <view class="step-arrow">↓</view>
+        <view class="add-step">
+          <view class="step-num">2</view>
+          <view class="step-content">
+            <view class="step-title">线下办理</view>
+            <view class="step-desc">由工作人员为您办理套餐</view>
+          </view>
+        </view>
+        <view class="step-arrow">↓</view>
+        <view class="add-step">
+          <view class="step-num">3</view>
+          <view class="step-content">
+            <view class="step-title">课时到账</view>
+            <view class="step-desc">管理员确认后课时自动到账</view>
+          </view>
+        </view>
+        <view class="contact-row" bindtap="callPhone">
+          <text class="contact-icon-sm">📞</text>
+          <text class="contact-phone">189 0868 9819</text>
+          <text class="contact-tap">点击拨打</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 课时说明 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-icon">📋</text>
+        <text class="section-title">课时说明</text>
+      </view>
+      <view class="info-card">
+        <view class="info-item">
+          <text class="info-icon">🎫</text>
+          <view class="info-content">
+            <view class="info-title">课时有效期</view>
+            <view class="info-desc">课时自到账日起1年内有效</view>
+          </view>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">💡</text>
+          <view class="info-content">
+            <view class="info-title">课时使用规则</view>
+            <view class="info-desc">不同课程消耗课时不同，一般为1-3课时</view>
+          </view>
+        </view>
+        <view class="info-item last">
+          <text class="info-icon">🔄</text>
+          <view class="info-content">
+            <view class="info-title">取消预约</view>
+            <view class="info-desc">开课前2小时取消可全额退还课时</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 消费明细 -->
+  <view class="tab-content" wx:if="{{currentTab === 'history'}}">
+    <view class="history-list" wx:if="{{historyList.length > 0}}">
+      <view class="history-item" wx:for="{{historyList}}" wx:key="id">
+        <view class="history-icon {{item.type}}">
+          <text wx:if="{{item.type === 'consume'}}">📋</text>
+          <text wx:elif="{{item.type === 'add'}}">💰</text>
+          <text wx:elif="{{item.type === 'gift'}}">🎁</text>
+          <text wx:else>🎫</text>
+        </view>
+        <view class="history-info">
+          <view class="history-title">{{item.title}}</view>
+          <view class="history-meta">
+            <text>{{item.date}} {{item.time}}</text>
+            <text wx:if="{{item.teacher}}"> · {{item.teacher}}</text>
+            <text wx:if="{{item.reason}}"> · {{item.reason}}</text>
+          </view>
+        </view>
+        <view class="history-amount {{item.type}}">
+          <text class="amount-value">{{item.amount > 0 ? '+' : ''}}{{item.amount}}</text>
+          <text class="amount-balance">余额 {{item.balance}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{historyList.length === 0 && !historyLoading}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无消费记录</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-more" wx:if="{{historyLoading}}">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{!hasMoreHistory && historyList.length > 0}}">
+      <text>- 没有更多了 -</text>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,170 @@
+{
+  "agents": [
+    {
+      "agent_id": "ac606192846a4f10f",
+      "agent_type": "Explore",
+      "started_at": "2026-04-11T14:28:50.630Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:31:19.049Z",
+      "duration_ms": 148419
+    },
+    {
+      "agent_id": "a1303caccb0564e17",
+      "agent_type": "Explore",
+      "started_at": "2026-04-11T14:28:50.576Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:32:27.439Z",
+      "duration_ms": 216863
+    },
+    {
+      "agent_id": "ac818d69912eb8ed0",
+      "agent_type": "Explore",
+      "started_at": "2026-04-11T14:28:50.688Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:31:27.418Z",
+      "duration_ms": 156730
+    },
+    {
+      "agent_id": "a171734a6a18ffcf7",
+      "agent_type": "Plan",
+      "started_at": "2026-04-11T14:32:45.135Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:35:36.925Z",
+      "duration_ms": 171790
+    },
+    {
+      "agent_id": "a22f3c133ad512308",
+      "agent_type": "worker-auth",
+      "started_at": "2026-04-11T14:46:59.211Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:50:52.151Z",
+      "duration_ms": 232940
+    },
+    {
+      "agent_id": "acf9e807ee2c43287",
+      "agent_type": "worker-checkin",
+      "started_at": "2026-04-11T14:46:59.474Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:54:09.810Z",
+      "duration_ms": 430336
+    },
+    {
+      "agent_id": "a479e9a087a29ece1",
+      "agent_type": "worker-ui",
+      "started_at": "2026-04-11T14:46:59.577Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:50:22.257Z",
+      "duration_ms": 202680
+    },
+    {
+      "agent_id": "a83b674b535da982d",
+      "agent_type": "worker-core",
+      "started_at": "2026-04-11T14:46:59.795Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:52:21.675Z",
+      "duration_ms": 321880
+    },
+    {
+      "agent_id": "aae7f56796c9a5f16",
+      "agent_type": "worker-checkin",
+      "started_at": "2026-04-11T14:54:10.527Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:54:19.439Z",
+      "duration_ms": 8912
+    },
+    {
+      "agent_id": "a7c70df3ac5ef60d3",
+      "agent_type": "worker-checkin",
+      "started_at": "2026-04-11T14:55:11.007Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:55:22.687Z",
+      "duration_ms": 11680
+    },
+    {
+      "agent_id": "a1f2f526af420475e",
+      "agent_type": "code-reviewer",
+      "started_at": "2026-04-11T14:55:16.363Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:59:47.198Z",
+      "duration_ms": 270835
+    },
+    {
+      "agent_id": "a886bb70a8899210f",
+      "agent_type": "security-reviewer",
+      "started_at": "2026-04-11T14:55:16.435Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T14:59:52.484Z",
+      "duration_ms": 276049
+    },
+    {
+      "agent_id": "afc9668510be4b226",
+      "agent_type": "security-reviewer",
+      "started_at": "2026-04-11T15:03:22.066Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T15:08:49.677Z",
+      "duration_ms": 327611
+    },
+    {
+      "agent_id": "a37abad7f811ce713",
+      "agent_type": "code-reviewer",
+      "started_at": "2026-04-11T15:03:22.128Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T15:07:31.111Z",
+      "duration_ms": 248983
+    },
+    {
+      "agent_id": "aa9c5e08886ed292a",
+      "agent_type": "security-reviewer",
+      "started_at": "2026-04-11T15:18:21.735Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T15:25:30.411Z",
+      "duration_ms": 428676
+    },
+    {
+      "agent_id": "aeb235a04ebbe9812",
+      "agent_type": "code-reviewer",
+      "started_at": "2026-04-11T15:18:21.795Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T15:22:14.920Z",
+      "duration_ms": 233125
+    },
+    {
+      "agent_id": "ab7efe3f791790d46",
+      "agent_type": "code-reviewer",
+      "started_at": "2026-04-11T15:27:08.910Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T15:30:25.591Z",
+      "duration_ms": 196681
+    },
+    {
+      "agent_id": "a818ff83322fef12e",
+      "agent_type": "security-reviewer",
+      "started_at": "2026-04-11T15:27:08.969Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-11T15:28:54.599Z",
+      "duration_ms": 105630
+    }
+  ],
+  "total_spawned": 11,
+  "total_completed": 18,
+  "total_failed": 0,
+  "last_updated": "2026-04-11T15:30:25.707Z"
+}

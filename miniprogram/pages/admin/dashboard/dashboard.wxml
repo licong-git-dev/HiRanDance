@@ -1,0 +1,228 @@
+<!--pages/admin/dashboard/dashboard.wxml-->
+<view class="page-dashboard">
+  <!-- 顶部欢迎区 -->
+  <view class="header-section">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="welcome-info">
+        <view class="welcome-title">Hi~燃舞舞</view>
+        <view class="welcome-sub">管理后台 · 运营数据概览</view>
+      </view>
+      <view class="header-badge">
+        <text class="badge-icon">👑</text>
+        <text>管理员</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心数据卡片 -->
+  <view class="stats-highlight">
+    <view class="highlight-card income">
+      <view class="highlight-header">
+        <text class="highlight-icon">💰</text>
+        <view class="highlight-trend up">
+          <text class="trend-arrow">↑</text>
+          <text>{{trends.incomeChange}}%</text>
+        </view>
+      </view>
+      <view class="highlight-value">¥{{stats.monthlyIncome}}</view>
+      <view class="highlight-label">本月营收</view>
+      <view class="highlight-sub">今日 ¥{{stats.todayIncome}}</view>
+    </view>
+    <view class="highlight-card bookings">
+      <view class="highlight-header">
+        <text class="highlight-icon">📊</text>
+        <view class="highlight-trend up">
+          <text class="trend-arrow">↑</text>
+          <text>{{trends.bookingsChange}}%</text>
+        </view>
+      </view>
+      <view class="highlight-value">{{stats.monthlyBookings}}</view>
+      <view class="highlight-label">本月预约</view>
+      <view class="highlight-sub">今日 {{stats.todayBookings}} 单</view>
+    </view>
+  </view>
+
+  <!-- 数据网格 -->
+  <view class="stats-grid">
+    <view class="stat-card" bindtap="goToUsers">
+      <view class="stat-icon-wrap gradient-blue">
+        <text class="stat-icon">👥</text>
+      </view>
+      <view class="stat-info">
+        <view class="stat-value">{{stats.totalStudents}}</view>
+        <view class="stat-label">总学员</view>
+      </view>
+      <view class="stat-trend up">+{{trends.studentsChange}}%</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-icon-wrap gradient-orange">
+        <text class="stat-icon">👨‍🏫</text>
+      </view>
+      <view class="stat-info">
+        <view class="stat-value">{{stats.totalTeachers}}</view>
+        <view class="stat-label">教师团队</view>
+      </view>
+    </view>
+    <view class="stat-card" bindtap="goToCourses">
+      <view class="stat-icon-wrap gradient-purple">
+        <text class="stat-icon">📚</text>
+      </view>
+      <view class="stat-info">
+        <view class="stat-value">{{stats.activeCourses}}</view>
+        <view class="stat-label">在线课程</view>
+      </view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-icon-wrap gradient-cyan">
+        <text class="stat-icon">📅</text>
+      </view>
+      <view class="stat-info">
+        <view class="stat-value">{{stats.todayClasses}}</view>
+        <view class="stat-label">今日排课</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 通知提醒 -->
+  <view class="alerts-section" wx:if="{{alerts.length > 0}}">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="title-icon">🔔</text>
+        <text>系统通知</text>
+      </view>
+      <view class="alert-count">{{alerts.length}}</view>
+    </view>
+    <view class="alerts-list">
+      <view class="alert-item {{item.type}}" wx:for="{{alerts}}" wx:key="id">
+        <view class="alert-icon">{{item.icon}}</view>
+        <view class="alert-content">
+          <view class="alert-text">{{item.text}}</view>
+          <view class="alert-time">{{item.time}}</view>
+        </view>
+        <view class="alert-action" catchtap="handleAlert" data-id="{{item.id}}">处理</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日排课 -->
+  <view class="schedules-section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="title-icon">📅</text>
+        <text>今日排课</text>
+      </view>
+      <view class="section-more">查看全部 ›</view>
+    </view>
+    <scroll-view scroll-x class="schedules-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="schedules-list">
+        <view class="schedule-card" wx:for="{{todaySchedules}}" wx:key="id" bindtap="goToScheduleDetail" data-id="{{item.id}}">
+          <view class="schedule-icon {{item.gradientClass || 'gradient-pink'}}">
+            <text>{{item.icon || '💃'}}</text>
+          </view>
+          <view class="schedule-info">
+            <view class="schedule-course">{{item.course}}</view>
+            <view class="schedule-teacher">{{item.teacher}}</view>
+            <view class="schedule-meta">
+              <text class="meta-time">{{item.time}}</text>
+              <text class="meta-room">{{item.room}}</text>
+            </view>
+          </view>
+          <view class="schedule-students">
+            <text class="students-count">{{item.students}}</text>
+            <text class="students-label">人</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="title-icon">⚡</text>
+        <text>快捷操作</text>
+      </view>
+    </view>
+    <view class="quick-grid">
+      <view class="quick-item" bindtap="goToUsers">
+        <view class="quick-icon gradient-blue">👥</view>
+        <text class="quick-text">用户管理</text>
+      </view>
+      <view class="quick-item" bindtap="goToCourses">
+        <view class="quick-icon gradient-purple">📚</view>
+        <text class="quick-text">课程管理</text>
+      </view>
+      <view class="quick-item" bindtap="goToFinance">
+        <view class="quick-icon gradient-green">💳</view>
+        <text class="quick-text">财务统计</text>
+      </view>
+      <view class="quick-item" bindtap="goToSettings">
+        <view class="quick-icon gradient-gray">⚙️</view>
+        <text class="quick-text">系统设置</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近预约 -->
+  <view class="bookings-section" wx:if="{{recentBookings.length > 0}}">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="title-icon">📋</text>
+        <text>最近预约</text>
+      </view>
+      <view class="section-more">查看全部 ›</view>
+    </view>
+    <view class="bookings-list">
+      <view class="booking-item" wx:for="{{recentBookings}}" wx:key="id">
+        <view class="booking-left">
+          <view class="booking-avatar {{item.gradientClass || 'gradient-pink'}}">
+            <text>{{item.avatar}}</text>
+          </view>
+          <view class="booking-info">
+            <view class="booking-student">{{item.student}}</view>
+            <view class="booking-course">
+              <text class="course-icon">{{item.icon}}</text>
+              <text>{{item.course}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="booking-right">
+          <view class="booking-time">{{item.time}}</view>
+          <view class="booking-status {{item.status}}">
+            {{item.status === 'confirmed' ? '已确认' : '待确认'}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 角色切换 -->
+  <view class="role-section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="title-icon">🔄</text>
+        <text>切换视角</text>
+      </view>
+    </view>
+    <view class="role-grid">
+      <view class="role-item" bindtap="switchToStudent">
+        <view class="role-icon gradient-pink">👤</view>
+        <view class="role-info">
+          <text class="role-name">学生端</text>
+          <text class="role-desc">查看学生视角</text>
+        </view>
+        <text class="role-arrow">›</text>
+      </view>
+      <view class="role-item" bindtap="switchToTeacher">
+        <view class="role-icon gradient-purple">👩‍🏫</view>
+        <view class="role-info">
+          <text class="role-name">教师端</text>
+          <text class="role-desc">查看教师视角</text>
+        </view>
+        <text class="role-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>

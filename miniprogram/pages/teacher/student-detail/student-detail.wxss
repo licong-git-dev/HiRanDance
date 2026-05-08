@@ -1,0 +1,284 @@
+/* pages/teacher/student-detail/student-detail.wxss */
+
+.page-student-detail {
+  padding-bottom: 60rpx;
+}
+
+.profile-header {
+  position: relative;
+  padding-top: 60rpx;
+  padding-bottom: 40rpx;
+}
+
+.profile-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 240rpx;
+  border-radius: 0 0 40rpx 40rpx;
+}
+
+.profile-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.avatar-wrap {
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #fff;
+  border: 6rpx solid #1e293b;
+}
+
+.profile-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #f8fafc;
+  margin-bottom: 8rpx;
+}
+
+.profile-phone {
+  font-size: 26rpx;
+  color: #94a3b8;
+  margin-bottom: 16rpx;
+}
+
+.profile-tags {
+  display: flex;
+  gap: 12rpx;
+}
+
+.stats-row {
+  display: flex;
+  background: #1e293b;
+  border-radius: 24rpx;
+  margin: 0 30rpx 20rpx;
+  padding: 30rpx 20rpx;
+  border: 1rpx solid #334155;
+}
+
+.stats-row .stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stats-row .stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.stats-row .stat-label {
+  font-size: 22rpx;
+  color: #94a3b8;
+  margin-top: 8rpx;
+}
+
+.action-btns {
+  display: flex;
+  gap: 20rpx;
+  margin: 0 30rpx 20rpx;
+}
+
+.action-btns .action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  background: #1e293b;
+  border: 1rpx solid #334155;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #f8fafc;
+}
+
+.action-btns .action-icon {
+  font-size: 32rpx;
+}
+
+.tab-bar {
+  display: flex;
+  margin: 0 30rpx;
+  background: #1e293b;
+  border-radius: 16rpx;
+  padding: 6rpx;
+  margin-bottom: 20rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  color: #94a3b8;
+  border-radius: 12rpx;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  color: #fff;
+  font-weight: bold;
+}
+
+.tab-content {
+  padding: 0 30rpx;
+}
+
+.info-card {
+  padding: 10rpx 30rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #94a3b8;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #f8fafc;
+  font-weight: 500;
+}
+
+.booking-card {
+  margin-bottom: 16rpx;
+}
+
+.booking-header {
+  display: flex;
+  align-items: center;
+}
+
+.booking-icon {
+  font-size: 44rpx;
+  margin-right: 20rpx;
+}
+
+.booking-info {
+  flex: 1;
+}
+
+.booking-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.booking-time {
+  margin-top: 6rpx;
+}
+
+.status-tag {
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.status-tag.completed {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.status-tag.confirmed {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.status-tag.pending {
+  background: rgba(234, 179, 8, 0.2);
+  color: #facc15;
+}
+
+.attendance-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.attendance-left {
+  display: flex;
+  align-items: center;
+}
+
+.attendance-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.attendance-title {
+  font-size: 28rpx;
+  color: #f8fafc;
+  font-weight: 500;
+}
+
+.attendance-date {
+  margin-top: 4rpx;
+}
+
+.check-tag {
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.check-tag.checked {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.check-tag.late {
+  background: rgba(234, 179, 8, 0.2);
+  color: #facc15;
+}
+
+.check-tag.absent {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.check-tag.pending {
+  background: rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 40rpx;
+  color: #94a3b8;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #64748b;
+}

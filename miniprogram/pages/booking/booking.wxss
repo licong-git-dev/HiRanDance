@@ -1,0 +1,371 @@
+/* pages/booking/booking.wxss */
+.page-booking {
+  padding-bottom: 180rpx;
+  min-height: 100vh;
+}
+
+/* 课程头部卡片 */
+.course-header-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 30rpx;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border-bottom: 1rpx solid #334155;
+}
+
+.course-cover {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.3);
+}
+
+.course-icon {
+  font-size: 64rpx;
+}
+
+.course-header-info {
+  flex: 1;
+}
+
+.instructor-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  background: rgba(236, 72, 153, 0.15);
+  color: #ec4899;
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.course-meta {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+/* Section 卡片 */
+.section-card {
+  padding: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #334155;
+}
+
+.section-icon {
+  font-size: 28rpx;
+}
+
+/* 时间显示 */
+.time-display {
+  padding: 16rpx 0;
+}
+
+.time-main {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.date-tag {
+  background: #334155;
+  color: #94a3b8;
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 10rpx;
+}
+
+.date-tag.today {
+  background: rgba(236, 72, 153, 0.2);
+  color: #ec4899;
+}
+
+.time-text {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.location-info {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+/* 容量信息 */
+.capacity-info {
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #334155;
+}
+
+.capacity-bar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.capacity-bar {
+  flex: 1;
+  height: 12rpx;
+  background: #334155;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.capacity-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #22c55e);
+  border-radius: 6rpx;
+  transition: width 0.3s;
+}
+
+.capacity-text {
+  font-size: 24rpx;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.spots-left {
+  margin-top: 12rpx;
+  text-align: right;
+}
+
+/* 费用明细 */
+.cost-details {
+  padding: 8rpx 0;
+}
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.cost-divider {
+  height: 1rpx;
+  background: #334155;
+  margin: 8rpx 0;
+}
+
+.credits-badge {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.balance-row {
+  padding: 20rpx 0;
+}
+
+.balance-label {
+  display: flex;
+  align-items: center;
+}
+
+.balance-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
+}
+
+.balance-number {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #10b981;
+}
+
+.balance-unit {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.balance-value.insufficient .balance-number {
+  color: #ef4444;
+}
+
+.balance-warning {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  font-size: 24rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+  margin-top: 12rpx;
+}
+
+.balance-ok {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  font-size: 24rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+  margin-top: 12rpx;
+}
+
+/* 温馨提示 */
+.tips-card {
+  padding: 24rpx;
+}
+
+.tips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.tip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  font-size: 24rpx;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.tip-dot {
+  color: #ec4899;
+  font-weight: bold;
+}
+
+/* 底部栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(20rpx);
+  border-top: 1rpx solid #334155;
+  z-index: 100;
+}
+
+.bottom-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.cost-summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.cost-label {
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+.cost-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.cost-number {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #ec4899;
+}
+
+.cost-unit {
+  font-size: 24rpx;
+  color: #ec4899;
+}
+
+.btn-confirm {
+  padding: 24rpx 60rpx;
+  font-size: 30rpx;
+}
+
+.btn-disabled {
+  opacity: 0.5;
+  background: #475569 !important;
+}
+
+/* 图标尺寸 */
+.icon-sm {
+  font-size: 24rpx;
+}
+
+.icon-xs {
+  font-size: 20rpx;
+}
+
+/* 渐变色 */
+.gradient-pink {
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+}
+
+.gradient-orange {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+}
+
+.gradient-cyan {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+}
+
+.gradient-red {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.gradient-rose {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+}
+
+.gradient-green {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.gradient-blue {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+/* 文字颜色 */
+.text-green {
+  color: #10b981;
+}
+
+.text-red {
+  color: #ef4444;
+}

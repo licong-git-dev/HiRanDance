@@ -1,0 +1,7 @@
+{
+  "name": "Hi~燃舞舞 - 约课小程序",
+  "description": "Premium Dance Studio Booking App supporting Youth, Adult, and Senior dance courses.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

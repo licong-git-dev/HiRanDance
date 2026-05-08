@@ -1,0 +1,80 @@
+<!--pages/teacher/income/income.wxml-->
+<view class="container">
+  <!-- 周期选择 -->
+  <view class="period-tabs">
+    <view
+      class="tab-item {{period === 'week' ? 'active' : ''}}"
+      bindtap="switchPeriod"
+      data-period="week"
+    >本周</view>
+    <view
+      class="tab-item {{period === 'month' ? 'active' : ''}}"
+      bindtap="switchPeriod"
+      data-period="month"
+    >本月</view>
+    <view
+      class="tab-item {{period === 'year' ? 'active' : ''}}"
+      bindtap="switchPeriod"
+      data-period="year"
+    >本年</view>
+  </view>
+
+  <!-- 收入统计卡片 -->
+  <view class="stats-card">
+    <view class="main-stat">
+      <view class="stat-label">总收入</view>
+      <view class="stat-value">
+        <text class="currency">¥</text>
+        <text class="amount">{{stats.totalIncome}}</text>
+      </view>
+    </view>
+    <view class="sub-stats">
+      <view class="sub-stat">
+        <view class="sub-value">{{stats.totalClasses}}</view>
+        <view class="sub-label">上课次数</view>
+      </view>
+      <view class="sub-stat">
+        <view class="sub-value">{{stats.totalStudents}}</view>
+        <view class="sub-label">学生人次</view>
+      </view>
+      <view class="sub-stat">
+        <view class="sub-value">¥{{stats.avgPerClass}}</view>
+        <view class="sub-label">平均/节</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收入明细 -->
+  <view class="income-list" wx:if="{{!loading}}">
+    <view class="list-header">
+      <text class="list-title">收入明细</text>
+    </view>
+
+    <view class="income-item" wx:for="{{incomeList}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="item-left">
+        <view class="item-date">{{item.date}}</view>
+        <view class="item-course">{{item.course_title}}</view>
+        <view class="item-students">{{item.students}}人上课</view>
+      </view>
+      <view class="item-right">
+        <view class="item-income">+¥{{item.income}}</view>
+      </view>
+    </view>
+
+    <view class="list-footer" wx:if="{{incomeList.length > 0}}">
+      已显示全部记录
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && incomeList.length === 0}}">
+    <view class="empty-icon">💰</view>
+    <view class="empty-text">暂无收入记录</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,139 @@
+<!--pages/booking/booking.wxml-->
+<view class="page-booking">
+  <!-- 课程卡片头部 -->
+  <view class="course-header-card">
+    <view class="course-cover {{schedule.course.gradientClass || 'gradient-pink'}}">
+      <text class="course-icon">{{schedule.course.icon || '💃'}}</text>
+    </view>
+    <view class="course-header-info">
+      <view class="text-lg font-bold text-white">{{schedule.course.title || '加载中...'}}</view>
+      <view class="flex items-center gap-2 mt-2">
+        <view class="instructor-tag">
+          <text class="icon-sm">👩‍🏫</text>
+          <text>{{schedule.course.instructor}}</text>
+        </view>
+      </view>
+      <view class="course-meta mt-2">
+        <view class="meta-item">
+          <text class="icon-xs">⏱️</text>
+          <text>{{schedule.course.duration || 90}}分钟</text>
+        </view>
+        <view class="meta-item">
+          <text class="icon-xs">📊</text>
+          <text>{{schedule.course.difficulty || '中等'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预约时间卡片 -->
+  <view class="section-card card mx-4 mt-4">
+    <view class="section-header">
+      <text class="section-icon">📅</text>
+      <text class="text-white font-bold">预约时段</text>
+    </view>
+    <view class="time-display">
+      <view class="time-main">
+        <view class="date-tag {{schedule.friendlyDate === '今天' ? 'today' : ''}}">{{schedule.friendlyDate}}</view>
+        <text class="time-text">{{schedule.timeRange}}</text>
+      </view>
+      <view class="location-info">
+        <text class="icon-xs">📍</text>
+        <text class="text-gray text-sm">{{schedule.location}}</text>
+      </view>
+    </view>
+    <view class="capacity-info" wx:if="{{schedule.max_capacity}}">
+      <view class="capacity-bar-wrapper">
+        <view class="capacity-bar">
+          <view class="capacity-fill" style="width: {{schedule.current_count / schedule.max_capacity * 100}}%"></view>
+        </view>
+        <text class="capacity-text">已预约 {{schedule.current_count}}/{{schedule.max_capacity}} 人</text>
+      </view>
+      <view class="spots-left" wx:if="{{schedule.max_capacity - schedule.current_count > 0}}">
+        <text class="text-green text-sm font-bold">还剩 {{schedule.max_capacity - schedule.current_count}} 个名额</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 费用明细卡片 -->
+  <view class="section-card card mx-4 mt-4">
+    <view class="section-header">
+      <text class="section-icon">💰</text>
+      <text class="text-white font-bold">费用明细</text>
+    </view>
+    <view class="cost-details">
+      <view class="cost-row">
+        <text class="text-gray">消耗课时</text>
+        <view class="credits-badge">
+          <text class="icon-xs">🎫</text>
+          <text>{{schedule.course.credits || 1}} 课时</text>
+        </view>
+      </view>
+      <view class="cost-divider"></view>
+      <view class="cost-row balance-row">
+        <view class="balance-label">
+          <text class="text-gray">当前余额</text>
+          <text class="text-xs text-gray ml-2">(课时)</text>
+        </view>
+        <view class="balance-value {{userBalance < (schedule.course.credits || 1) ? 'insufficient' : ''}}">
+          <text class="balance-number">{{userBalance}}</text>
+          <text class="balance-unit">课时</text>
+        </view>
+      </view>
+    </view>
+    <view class="balance-warning" wx:if="{{userBalance < (schedule.course.credits || 1)}}">
+      <text class="icon-xs">⚠️</text>
+      <text>课时不足，请联系老师添加课时</text>
+    </view>
+    <view class="balance-ok" wx:else>
+      <text class="icon-xs">✅</text>
+      <text>余额充足，可以预约</text>
+    </view>
+  </view>
+
+  <!-- 温馨提示 -->
+  <view class="tips-card card mx-4 mt-4">
+    <view class="section-header">
+      <text class="section-icon">💡</text>
+      <text class="text-white font-bold">温馨提示</text>
+    </view>
+    <view class="tips-list">
+      <view class="tip-item">
+        <text class="tip-dot">•</text>
+        <text>请提前15分钟到达教室，做好热身准备</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-dot">•</text>
+        <text>请穿着舒适的运动服装和舞蹈鞋</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-dot">•</text>
+        <text>如需取消预约，请提前2小时操作</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-dot">•</text>
+        <text>迟到超过15分钟将视为放弃本次课程</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-left">
+      <view class="cost-summary">
+        <text class="cost-label">本次消耗</text>
+        <view class="cost-value">
+          <text class="cost-number">{{schedule.course.credits || 1}}</text>
+          <text class="cost-unit">课时</text>
+        </view>
+      </view>
+    </view>
+    <button
+      class="btn btn-primary btn-confirm {{userBalance < (schedule.course.credits || 1) ? 'btn-disabled' : ''}}"
+      bindtap="confirmBooking"
+      disabled="{{loading || userBalance < (schedule.course.credits || 1)}}"
+    >
+      {{userBalance < (schedule.course.credits || 1) ? '余额不足' : '确认预约'}}
+    </button>
+  </view>
+</view>

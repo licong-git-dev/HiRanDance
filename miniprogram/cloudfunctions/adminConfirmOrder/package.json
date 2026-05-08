@@ -1,0 +1,9 @@
+{
+  "name": "adminConfirmOrder",
+  "version": "1.0.0",
+  "description": "管理员确认/拒绝订单",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

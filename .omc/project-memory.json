@@ -1,0 +1,489 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1775917576635,
+  "projectRoot": "D:\\app\\PythonFiles\\HiRanDance",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "react",
+        "version": "19.2.0",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.2.0",
+        "category": "frontend"
+      },
+      {
+        "name": "vite",
+        "version": "6.2.0",
+        "category": "build"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "vite",
+      "build": "vite build",
+      "preview": "vite preview"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "assets",
+      "components",
+      "docs"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "assets": {
+      "path": "assets",
+      "purpose": "Static assets",
+      "fileCount": 0,
+      "lastAccessed": 1775917576606,
+      "keyFiles": []
+    },
+    "backend": {
+      "path": "backend",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1775917576614,
+      "keyFiles": [
+        "requirements.txt"
+      ]
+    },
+    "components": {
+      "path": "components",
+      "purpose": "UI components",
+      "fileCount": 6,
+      "lastAccessed": 1775917576616,
+      "keyFiles": [
+        "AIChatModal.tsx",
+        "BottomNav.tsx",
+        "TabCourses.tsx",
+        "TabHome.tsx",
+        "TabMembership.tsx"
+      ]
+    },
+    "deploy": {
+      "path": "deploy",
+      "purpose": null,
+      "fileCount": 14,
+      "lastAccessed": 1775917576617,
+      "keyFiles": [
+        "auto_deploy.py",
+        "configure_wechat.py",
+        "debug_and_fix.py",
+        "deploy_app.sh",
+        "deploy_backend.sh"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 12,
+      "lastAccessed": 1775917576618,
+      "keyFiles": [
+        "Happy燃舞学员报名协议.docx",
+        "Happy燃舞学员报名协议.md",
+        "hi~燃舞舞---约课小程序.zip",
+        "private.wx1224fb41271c31b5.key",
+        "价目表海报设计提示词.md"
+      ]
+    },
+    "miniprogram": {
+      "path": "miniprogram",
+      "purpose": null,
+      "fileCount": 12,
+      "lastAccessed": 1775917576618,
+      "keyFiles": [
+        "API_CONFIG.md",
+        "app.js",
+        "app.json",
+        "app.wxss",
+        "CLAUDE.md"
+      ]
+    },
+    "services": {
+      "path": "services",
+      "purpose": "Business logic services",
+      "fileCount": 1,
+      "lastAccessed": 1775917576619,
+      "keyFiles": [
+        "geminiService.ts"
+      ]
+    },
+    "website": {
+      "path": "website",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775917576619,
+      "keyFiles": [
+        "index.html"
+      ]
+    },
+    "__pycache__": {
+      "path": "__pycache__",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775917576620,
+      "keyFiles": [
+        "generate_videos_60s_v2.cpython-312.pyc"
+      ]
+    },
+    "backend\\app": {
+      "path": "backend\\app",
+      "purpose": "Application code",
+      "fileCount": 2,
+      "lastAccessed": 1775917576621,
+      "keyFiles": [
+        "main.py",
+        "__init__.py"
+      ]
+    },
+    "miniprogram\\components": {
+      "path": "miniprogram\\components",
+      "purpose": "UI components",
+      "fileCount": 0,
+      "lastAccessed": 1775917576622,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "miniprogram",
+      "accessCount": 59,
+      "lastAccessed": 1775921294040,
+      "type": "directory"
+    },
+    {
+      "path": "miniprogram\\app.js",
+      "accessCount": 32,
+      "lastAccessed": 1775921293172,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\createBooking\\index.js",
+      "accessCount": 30,
+      "lastAccessed": 1775921257613,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\admin\\finance\\finance.js",
+      "accessCount": 23,
+      "lastAccessed": 1775921489974,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\checkin\\index.js",
+      "accessCount": 20,
+      "lastAccessed": 1775920756246,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\teacher\\checkin\\checkin.js",
+      "accessCount": 19,
+      "lastAccessed": 1775919902856,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\createOrder\\index.js",
+      "accessCount": 19,
+      "lastAccessed": 1775921335451,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\adminConfirmOrder\\index.js",
+      "accessCount": 18,
+      "lastAccessed": 1775921249227,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\admin\\users\\users.js",
+      "accessCount": 18,
+      "lastAccessed": 1775921266448,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getUsers\\index.js",
+      "accessCount": 17,
+      "lastAccessed": 1775921489220,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\issueCredits\\index.js",
+      "accessCount": 17,
+      "lastAccessed": 1775921567405,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\setAdmin\\index.js",
+      "accessCount": 16,
+      "lastAccessed": 1775921249064,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\cancelBooking\\index.js",
+      "accessCount": 16,
+      "lastAccessed": 1775921249320,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\teacher\\students\\students.js",
+      "accessCount": 14,
+      "lastAccessed": 1775919901766,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getPendingOrders\\index.js",
+      "accessCount": 14,
+      "lastAccessed": 1775921281813,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getCourses\\index.js",
+      "accessCount": 11,
+      "lastAccessed": 1775921487663,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\admin\\courses\\courses.js",
+      "accessCount": 10,
+      "lastAccessed": 1775920772754,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getAdminFinance\\index.js",
+      "accessCount": 10,
+      "lastAccessed": 1775920773013,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\updateCourse\\index.js",
+      "accessCount": 8,
+      "lastAccessed": 1775921026785,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\booking\\booking.js",
+      "accessCount": 6,
+      "lastAccessed": 1775919387690,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\my-bookings\\my-bookings.js",
+      "accessCount": 6,
+      "lastAccessed": 1775919388161,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getSchedules\\index.js",
+      "accessCount": 6,
+      "lastAccessed": 1775919991932,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\createSchedule\\index.js",
+      "accessCount": 6,
+      "lastAccessed": 1775920812876,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\teacher\\course-edit\\course-edit.js",
+      "accessCount": 4,
+      "lastAccessed": 1775919408095,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getBookings\\index.js",
+      "accessCount": 4,
+      "lastAccessed": 1775919408350,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\login\\index.js",
+      "accessCount": 4,
+      "lastAccessed": 1775919835825,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getCredits\\index.js",
+      "accessCount": 3,
+      "lastAccessed": 1775918019207,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\profile\\profile.js",
+      "accessCount": 3,
+      "lastAccessed": 1775918927429,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\initData\\index.js",
+      "accessCount": 3,
+      "lastAccessed": 1775919945618,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getTeacherIncome\\index.js",
+      "accessCount": 3,
+      "lastAccessed": 1775919991838,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\app.json",
+      "accessCount": 2,
+      "lastAccessed": 1775917770414,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\home\\home.js",
+      "accessCount": 2,
+      "lastAccessed": 1775917790818,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\courses\\courses.js",
+      "accessCount": 2,
+      "lastAccessed": 1775917792465,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\admin\\dashboard\\dashboard.js",
+      "accessCount": 2,
+      "lastAccessed": 1775917868709,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\teacher\\schedule\\schedule.js",
+      "accessCount": 2,
+      "lastAccessed": 1775917869389,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getAdminSettings\\index.js",
+      "accessCount": 2,
+      "lastAccessed": 1775919374650,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getTeacherStats\\index.js",
+      "accessCount": 2,
+      "lastAccessed": 1775919992078,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\admin\\users\\users.wxml",
+      "accessCount": 2,
+      "lastAccessed": 1775920877386,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\home\\home.wxml",
+      "accessCount": 1,
+      "lastAccessed": 1775917768250,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\course-detail\\course-detail.js",
+      "accessCount": 1,
+      "lastAccessed": 1775917792506,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\admin\\dashboard\\dashboard.wxml",
+      "accessCount": 1,
+      "lastAccessed": 1775917811222,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\teacher\\schedule\\schedule.wxml",
+      "accessCount": 1,
+      "lastAccessed": 1775917811870,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\teacher\\students\\students.wxml",
+      "accessCount": 1,
+      "lastAccessed": 1775917813149,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\teacher\\checkin\\checkin.wxml",
+      "accessCount": 1,
+      "lastAccessed": 1775917813433,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getAdminDashboard\\index.js",
+      "accessCount": 1,
+      "lastAccessed": 1775917821540,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getPackages\\index.js",
+      "accessCount": 1,
+      "lastAccessed": 1775917821665,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\cloudfunctions\\getStudentStats\\index.js",
+      "accessCount": 1,
+      "lastAccessed": 1775917822386,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\membership\\membership.js",
+      "accessCount": 1,
+      "lastAccessed": 1775917858597,
+      "type": "file"
+    },
+    {
+      "path": "miniprogram\\pages\\credits\\credits.js",
+      "accessCount": 1,
+      "lastAccessed": 1775917858663,
+      "type": "file"
+    },
+    {
+      "path": "C:\\Users\\李聪\\.claude\\plans\\wise-wandering-pixel.md",
+      "accessCount": 1,
+      "lastAccessed": 1775918242672,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

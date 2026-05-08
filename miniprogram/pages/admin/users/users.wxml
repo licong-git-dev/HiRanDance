@@ -1,0 +1,91 @@
+<!--pages/admin/users/users.wxml-->
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索用户..." bindinput="onSearch" value="{{searchKeyword}}" />
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tabs">
+    <view class="tab {{activeTab === 'students' ? 'active' : ''}}" bindtap="switchTab" data-tab="students">
+      学员 ({{filteredStudents.length}})
+    </view>
+    <view class="tab {{activeTab === 'teachers' ? 'active' : ''}}" bindtap="switchTab" data-tab="teachers">
+      教师 ({{filteredTeachers.length}})
+    </view>
+  </view>
+
+  <!-- 学员列表 -->
+  <view class="user-list" wx:if="{{activeTab === 'students' && !loading}}">
+    <view class="user-card" wx:for="{{filteredStudents}}" wx:key="id" bindtap="viewUser" data-id="{{item.id}}">
+      <view class="user-avatar">{{item.name[0]}}</view>
+      <view class="user-info">
+        <view class="user-name">
+          {{item.name}}
+          <text class="vip-badge" wx:if="{{item.vip}}">VIP</text>
+        </view>
+        <view class="user-meta">{{item.phone}} · 余额 {{item.balance}} 课时</view>
+      </view>
+      <view class="user-arrow">›</view>
+    </view>
+    <view class="empty-state" wx:if="{{filteredStudents.length === 0}}">
+      <text class="empty-text">暂无匹配的学员</text>
+    </view>
+  </view>
+
+  <!-- 教师列表 -->
+  <view class="user-list" wx:if="{{activeTab === 'teachers' && !loading}}">
+    <view class="user-card" wx:for="{{filteredTeachers}}" wx:key="id" bindtap="viewUser" data-id="{{item.id}}">
+      <view class="user-avatar teacher">{{item.name[0]}}</view>
+      <view class="user-info">
+        <view class="user-name">{{item.name}}</view>
+        <view class="user-meta">{{item.courses}} 门课程 · 收入 ¥{{item.income}}</view>
+      </view>
+      <view class="user-arrow">›</view>
+    </view>
+
+    <view class="empty-state" wx:if="{{filteredTeachers.length === 0}}">
+      <text class="empty-text">暂无匹配的教师</text>
+    </view>
+
+    <button class="add-teacher-btn" bindtap="addTeacher">+ 添加教师</button>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- 编辑用户弹窗 -->
+  <view class="edit-modal-mask" wx:if="{{showEditModal}}" catchtap="closeEditModal">
+    <view class="edit-modal" catchtap="">
+      <view class="edit-modal-header">
+        <text class="edit-modal-title">编辑用户</text>
+        <view class="edit-modal-close" catchtap="closeEditModal">✕</view>
+      </view>
+      <view class="edit-modal-body">
+        <view class="form-group">
+          <text class="form-label">姓名</text>
+          <input class="form-input" value="{{editForm.name}}" bindinput="onEditName" placeholder="请输入姓名" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">角色</text>
+          <picker mode="selector" range="{{roleLabels}}" value="{{roleOptions.indexOf(editForm.role)}}" bindchange="onEditRole">
+            <view class="form-picker">
+              <text>{{roleLabels[roleOptions.indexOf(editForm.role)] || '学生'}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+        <view class="form-group" wx:if="{{editingType === 'student'}}">
+          <text class="form-label">课时余额</text>
+          <input class="form-input" type="number" value="{{editForm.balance}}" bindinput="onEditBalance" placeholder="请输入课时余额" />
+        </view>
+      </view>
+      <view class="edit-modal-footer">
+        <button class="btn btn-secondary" bindtap="closeEditModal">取消</button>
+        <button class="btn btn-primary" bindtap="saveEdit">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

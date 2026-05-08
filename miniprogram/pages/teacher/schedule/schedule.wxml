@@ -1,0 +1,133 @@
+<!--pages/teacher/schedule/schedule.wxml-->
+<view class="page-schedule">
+  <!-- 顶部统计 -->
+  <view class="stats-bar">
+    <view class="stat-item">
+      <text class="stat-value">{{stats.todayClasses}}</text>
+      <text class="stat-label">今日课程</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.todayStudents}}</text>
+      <text class="stat-label">预约学员</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.weekClasses}}</text>
+      <text class="stat-label">本周排课</text>
+    </view>
+  </view>
+
+  <!-- 日期选择器 -->
+  <view class="date-picker">
+    <scroll-view scroll-x class="date-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="date-list">
+        <view
+          wx:for="{{weekDays}}"
+          wx:key="date"
+          class="date-item {{currentDate === item.date ? 'active' : ''}} {{item.isToday ? 'today' : ''}}"
+          bindtap="selectDate"
+          data-date="{{item.date}}"
+        >
+          <text class="day-name">{{item.isToday ? '今天' : '周' + item.dayName}}</text>
+          <text class="day-num">{{item.day}}</text>
+          <text class="month-label" wx:if="{{item.day === 1 || index === 0}}">{{item.month}}月</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 排课列表 -->
+  <view class="schedule-list" wx:if="{{!loading && schedules.length > 0}}">
+    <view class="list-header">
+      <text class="list-title">{{currentDate === weekDays[0].date ? '今日' : ''}}课程安排</text>
+      <text class="list-count">共 {{schedules.length}} 节</text>
+    </view>
+
+    <view class="schedule-card" wx:for="{{schedules}}" wx:key="id">
+      <!-- 课程头部 -->
+      <view class="schedule-header">
+        <view class="course-icon {{item.gradient || 'gradient-pink'}}">
+          <text>{{item.icon || '💃'}}</text>
+        </view>
+        <view class="course-info">
+          <view class="course-title">{{item.course_title}}</view>
+          <view class="course-meta">
+            <view class="meta-item">
+              <text class="meta-icon">📍</text>
+              <text>{{item.location}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="status-badge {{item.statusText}}">
+          <text class="status-dot"></text>
+          <text>{{item.statusText === 'ongoing' ? '上课中' : item.statusText === 'finished' ? '已结束' : '待上课'}}</text>
+        </view>
+      </view>
+
+      <!-- 时间和人数信息 -->
+      <view class="schedule-body">
+        <view class="time-section">
+          <text class="time-icon">🕐</text>
+          <view class="time-info">
+            <text class="time-range">{{item.timeRange}}</text>
+            <text class="time-duration">90分钟</text>
+          </view>
+        </view>
+
+        <view class="capacity-section">
+          <view class="capacity-header">
+            <text class="capacity-label">预约人数</text>
+            <text class="capacity-value {{item.booked_count >= item.max_capacity ? 'full' : item.booked_count >= item.max_capacity * 0.8 ? 'nearly-full' : ''}}">
+              {{item.booked_count}}/{{item.max_capacity}}
+            </text>
+          </view>
+          <view class="capacity-bar">
+            <view class="capacity-fill" style="width: {{item.booked_count / item.max_capacity * 100}}%"></view>
+          </view>
+        </view>
+
+        <view class="income-section" wx:if="{{false}}">
+          <text class="income-label">预估收入</text>
+          <text class="income-value">¥{{item.income}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="schedule-actions">
+        <button class="action-btn outline" bindtap="viewStudents" data-id="{{item.id}}">
+          <text class="btn-icon">👥</text>
+          <text>学生名单</text>
+        </button>
+        <button class="action-btn primary" bindtap="startCheckin" data-id="{{item.id}}">
+          <text class="btn-icon">✅</text>
+          <text>签到管理</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && schedules.length === 0}}">
+    <view class="empty-icon-wrap">
+      <text class="empty-icon">📅</text>
+    </view>
+    <view class="empty-title">今日暂无排课</view>
+    <view class="empty-desc">点击下方按钮新增排课</view>
+    <button class="btn-add" bindtap="addCourse">
+      <text class="add-icon">+</text>
+      <text>新增排课</text>
+    </button>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 浮动添加按钮 -->
+  <view class="fab-btn" bindtap="addCourse" wx:if="{{!loading && schedules.length > 0}}">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

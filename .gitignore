@@ -1,0 +1,56 @@
+# ===== Secrets / Credentials =====
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+docs/ssl/
+deploy/upload_to_server.bat
+
+# ===== Large media (1.5GB+ assets, push via OSS/LFS instead) =====
+docs/mv/
+docs/red_book/
+docs/PNG/
+docs/dou_yin/
+docs/website/
+docs/营业执照申请/
+docs/租房合同/
+
+# ===== IDE / Editor history (may contain sensitive chat logs) =====
+.specstory/
+.cursorindexingignore
+
+# ===== Logs =====
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ===== Build artifacts =====
+node_modules
+dist
+dist-ssr
+*.local
+
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# ===== Editor / OS =====
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+nul
+Thumbs.db

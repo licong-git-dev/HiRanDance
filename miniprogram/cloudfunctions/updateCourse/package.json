@@ -1,0 +1,9 @@
+{
+  "name": "updateCourse",
+  "version": "1.0.0",
+  "description": "更新/删除/切换课程状态",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,47 @@
+/* pages/settings/settings.wxss */
+
+.section-title {
+  font-size: 26rpx;
+  color: #94a3b8;
+  margin-bottom: 12rpx;
+  margin-top: 20rpx;
+  padding-left: 4rpx;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+}
+
+.setting-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.setting-icon {
+  font-size: 36rpx;
+}
+
+.setting-label {
+  font-size: 30rpx;
+  color: #f8fafc;
+}
+
+.setting-right {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.setting-value {
+  font-size: 26rpx;
+  color: #94a3b8;
+}
+
+.setting-arrow {
+  font-size: 32rpx;
+  color: #475569;
+}

@@ -1,0 +1,205 @@
+<!--pages/profile/profile.wxml-->
+<view class="page-profile">
+
+  <!-- 顶部渐变头部 -->
+  <view class="profile-header">
+    <view class="header-inner">
+      <!-- 头像区 -->
+      <view class="avatar-row" bindtap="openEditProfile">
+        <view class="avatar-wrap">
+          <image wx:if="{{userInfo.avatar}}" src="{{userInfo.avatar}}" class="avatar-img" mode="aspectFill"></image>
+          <view wx:else class="avatar-img avatar-fallback">
+            <text class="avatar-char">{{userInfo.nickname ? userInfo.nickname[0] : '?'}}</text>
+          </view>
+          <view class="avatar-ring"></view>
+        </view>
+        <view class="user-info-col">
+          <view class="user-name">{{userInfo.nickname || '点击登录'}}</view>
+          <view class="user-meta" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</view>
+          <view class="user-meta" wx:elif="{{userInfo.id}}">ID: {{userInfo.id}}</view>
+        </view>
+        <view class="role-badge" bindtap="testSwitchRole" catchtap="testSwitchRole">
+          <text>{{userRole === 'admin' ? '管理员' : userRole === 'teacher' ? '老师' : '学生'}}</text>
+        </view>
+      </view>
+
+      <!-- 三格统计 -->
+      <view class="stats-row">
+        <view class="stat-cell" bindtap="goToCredits">
+          <view class="stat-val">{{creditsInfo.balance || userInfo.balance || 0}}</view>
+          <view class="stat-lbl">剩余课时</view>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-cell">
+          <view class="stat-val">{{statsData.totalClasses || 0}}</view>
+          <view class="stat-lbl">已上课次</view>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-cell">
+          <view class="stat-val">{{statsData.streak || 0}}</view>
+          <view class="stat-lbl">连续天数</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 即将过期提醒 -->
+  <view class="expire-bar" wx:if="{{creditsInfo.expiringSoon > 0}}">
+    <text class="expire-icon">⚠️</text>
+    <text class="expire-text">{{creditsInfo.expiringSoon}} 课时将于 {{creditsInfo.expiryDate}} 到期</text>
+    <text class="expire-more" bindtap="goToCredits">查看 ›</text>
+  </view>
+
+  <!-- 服务宫格 -->
+  <view class="service-section">
+    <view class="service-grid">
+      <view class="svc-item" bindtap="goToMyBookings">
+        <view class="svc-icon q-pink"><text>📋</text></view>
+        <text class="svc-label">上课记录</text>
+      </view>
+      <view class="svc-item" bindtap="goToCredits">
+        <view class="svc-icon q-purple"><text>🎫</text></view>
+        <text class="svc-label">课时明细</text>
+      </view>
+      <view class="svc-item" bindtap="goToMyBookings">
+        <view class="svc-icon q-orange"><text>📅</text></view>
+        <text class="svc-label">我的预约</text>
+      </view>
+      <view class="svc-item">
+        <view class="svc-icon q-teal"><text>🎁</text></view>
+        <text class="svc-label">邀请好友</text>
+        <view class="svc-badge" wx:if="{{couponCount > 0}}">{{couponCount}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 近期课程 -->
+  <view class="upcoming-section" wx:if="{{recentClasses.length > 0}}">
+    <view class="sec-header">
+      <view class="sec-left">
+        <view class="sec-dot"></view>
+        <text class="sec-title">近期上课</text>
+      </view>
+      <text class="sec-more" bindtap="goToMyBookings">全部 ›</text>
+    </view>
+    <view class="recent-card">
+      <view class="recent-item" wx:for="{{recentClasses}}" wx:key="id">
+        <view class="recent-dot {{item.status === 'upcoming' ? 'dot-pink' : 'dot-green'}}"></view>
+        <view class="recent-info">
+          <view class="recent-title">{{item.title}}</view>
+          <view class="recent-meta">{{item.date}} {{item.time}}</view>
+        </view>
+        <view class="recent-tag {{item.status}}">
+          <text wx:if="{{item.status === 'completed'}}">已完成</text>
+          <text wx:elif="{{item.status === 'upcoming'}}">待上课</text>
+          <text wx:else>{{item.status}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 更多服务列表 -->
+  <view class="menu-section">
+    <view class="menu-card">
+      <view class="menu-item" bindtap="inviteFriend">
+        <view class="menu-icon-wrap menu-pink"><text class="menu-emoji">🎁</text></view>
+        <text class="menu-name">邀请好友</text>
+        <text class="menu-hint">送2课时</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="callPhone">
+        <view class="menu-icon-wrap menu-cyan"><text class="menu-emoji">📞</text></view>
+        <text class="menu-name">联系客服</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToAbout">
+        <view class="menu-icon-wrap menu-purple"><text class="menu-emoji">🏠</text></view>
+        <text class="menu-name">关于我们</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item menu-last" bindtap="goToSettings">
+        <view class="menu-icon-wrap menu-gray"><text class="menu-emoji">⚙️</text></view>
+        <text class="menu-name">设置</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 切换身份 -->
+  <view class="switch-section">
+    <view class="menu-card">
+      <view class="menu-item" bindtap="switchToTeacher">
+        <view class="menu-icon-wrap menu-orange"><text class="menu-emoji">👨‍🏫</text></view>
+        <view class="menu-name-col">
+          <text class="menu-name">老师工作台</text>
+          <text class="menu-sub">管理课程排期和学员</text>
+        </view>
+        <view class="switch-tag sw-teacher">进入</view>
+      </view>
+      <view class="menu-item menu-last" bindtap="switchToAdmin">
+        <view class="menu-icon-wrap menu-blue"><text class="menu-emoji">🛠️</text></view>
+        <view class="menu-name-col">
+          <text class="menu-name">管理后台</text>
+          <text class="menu-sub">门店运营数据管理</text>
+        </view>
+        <view class="switch-tag sw-admin">进入</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 登出 / 登录 -->
+  <view class="auth-section">
+    <view class="logout-btn" wx:if="{{userInfo.id}}" bindtap="logout">
+      <text class="logout-text">退出登录</text>
+    </view>
+
+    <view wx:else class="login-section">
+      <button class="login-btn login-phone" open-type="getPhoneNumber" bindgetphonenumber="phoneLogin">
+        <text class="login-icon">📱</text>
+        <view class="login-text-col">
+          <text class="login-title">手机号快捷登录</text>
+          <text class="login-desc">推荐，一键授权</text>
+        </view>
+      </button>
+      <button class="login-btn login-wechat" bindtap="login">
+        <text class="login-icon">💬</text>
+        <view class="login-text-col">
+          <text class="login-title login-title-gray">微信授权登录</text>
+          <text class="login-desc login-desc-gray">游客模式体验</text>
+        </view>
+      </button>
+    </view>
+  </view>
+
+  <view class="page-bottom"></view>
+
+  <!-- 编辑资料弹窗 -->
+  <view class="modal-overlay" wx:if="{{showEditProfile}}" bindtap="closeEditProfile">
+    <view class="modal-box" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">编辑资料</text>
+        <text class="modal-close" bindtap="closeEditProfile">✕</text>
+      </view>
+      <view class="modal-body">
+        <view class="edit-avatar-wrap">
+          <button class="edit-avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+            <image wx:if="{{editAvatar}}" src="{{editAvatar}}" class="edit-avatar-img" mode="aspectFill"></image>
+            <view wx:else class="edit-avatar-ph">
+              <text>📷</text>
+            </view>
+            <text class="edit-avatar-tip">点击更换头像</text>
+          </button>
+        </view>
+        <view class="edit-name-row">
+          <text class="edit-label">昵称</text>
+          <input type="nickname" class="edit-input" placeholder="请输入昵称" value="{{editNickname}}" bindinput="onNicknameInput" maxlength="20"/>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn btn-cancel" bindtap="closeEditProfile">取消</button>
+        <button class="modal-btn btn-confirm" bindtap="saveProfile">保存</button>
+      </view>
+    </view>
+  </view>
+
+</view>

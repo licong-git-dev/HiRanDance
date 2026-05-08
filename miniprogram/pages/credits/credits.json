@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "我的课时",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 100
+}

@@ -1,0 +1,127 @@
+<!--pages/courses/courses.wxml-->
+<view class="page-courses">
+
+  <!-- 顶部 Tab: 常规课 / 私教 -->
+  <view class="type-tabs">
+    <view class="type-tab {{courseType === 'regular' ? 'active' : ''}}" bindtap="onTypeChange" data-type="regular">
+      <text>常规课</text>
+      <view class="tab-line" wx:if="{{courseType === 'regular'}}"></view>
+    </view>
+    <view class="type-tab {{courseType === 'private' ? 'active' : ''}}" bindtap="onTypeChange" data-type="private">
+      <text>私教</text>
+      <view class="tab-line" wx:if="{{courseType === 'private'}}"></view>
+    </view>
+  </view>
+
+  <!-- 周历日期选择 -->
+  <view class="week-bar">
+    <view class="week-today">
+      <text class="today-label">Today</text>
+      <text class="today-date">{{todayLabel}}</text>
+    </view>
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="day-scroll">
+      <view class="day-list">
+        <view
+          class="day-item {{item.dateStr === selectedDate ? 'active' : ''}}"
+          wx:for="{{weekDays}}"
+          wx:key="dateStr"
+          bindtap="onDaySelect"
+          data-date="{{item.dateStr}}"
+        >
+          <text class="day-name">{{item.isToday ? '今' : item.dayName}}</text>
+          <text class="day-num">{{item.dayNum}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <view class="category-bar" wx:if="{{courseType === 'regular'}}">
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="cat-scroll">
+      <view class="cat-list">
+        <view class="cat-btn {{activeCategory === '' ? 'on' : ''}}" bindtap="onCategoryChange" data-category="">全部</view>
+        <view class="cat-btn {{activeCategory === 'youth' ? 'on' : ''}}" bindtap="onCategoryChange" data-category="youth">少儿</view>
+        <view class="cat-btn {{activeCategory === 'adult' ? 'on' : ''}}" bindtap="onCategoryChange" data-category="adult">成人</view>
+        <view class="cat-btn {{activeCategory === 'senior' ? 'on' : ''}}" bindtap="onCategoryChange" data-category="senior">中老年</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-inner">
+      <text class="s-icon">🔍</text>
+      <input type="text" placeholder="搜索课程 / 导师" class="s-input" value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="onSearch"/>
+    </view>
+  </view>
+
+  <!-- 常规课列表 -->
+  <view class="course-list" wx:if="{{courseType === 'regular'}}">
+    <view wx:if="{{loading}}" class="empty-state">
+      <text class="empty-icon">⏳</text>
+      <text class="empty-text">加载中...</text>
+    </view>
+
+    <view wx:elif="{{schedules.length === 0}}" class="empty-state">
+      <text class="empty-icon">🕺</text>
+      <text class="empty-text">当日暂无课程安排</text>
+    </view>
+
+    <view wx:else>
+      <view
+        class="scard"
+        wx:for="{{schedules}}"
+        wx:key="id"
+        bindtap="goToBooking"
+        data-schedule="{{item}}"
+      >
+        <!-- 时间块 -->
+        <view class="scard-time-bar">
+          <text class="time-range-text">{{item.timeRange}}</text>
+          <view class="difficulty-stars">
+            <text class="star {{item.course.difficulty === 'entry' || item.course.difficulty === 'intermediate' || item.course.difficulty === 'advanced' ? 'lit' : ''}}">★</text>
+            <text class="star {{item.course.difficulty === 'intermediate' || item.course.difficulty === 'advanced' ? 'lit' : ''}}">★</text>
+            <text class="star {{item.course.difficulty === 'advanced' ? 'lit' : ''}}">★</text>
+            <text class="star">★</text>
+            <text class="star">★</text>
+          </view>
+          <text class="diff-label">难度</text>
+        </view>
+
+        <!-- 课程内容 -->
+        <view class="scard-body">
+          <view class="scard-thumb {{item.course.image ? '' : (item.course.gradientClass || 'gradient-pink')}}">
+            <image class="sthumb-img" src="{{item.course.image}}" mode="aspectFill" wx:if="{{item.course.image}}"></image>
+            <text class="sthumb-icon" wx:else>{{item.course.icon || '💃'}}</text>
+          </view>
+          <view class="scard-info">
+            <view class="scard-title">{{item.course.title}}</view>
+            <view class="scard-meta">{{item.course.instructor}} · {{item.location || '舞蹈室'}}</view>
+            <view class="scard-tags">
+              <text class="stag" wx:for="{{item.course.tags_list}}" wx:for-item="tag" wx:key="*this" wx:if="{{index < 2}}">{{tag}}</text>
+            </view>
+          </view>
+          <view class="scard-right">
+            <view class="capacity-text">{{item.current_count}}/{{item.max_capacity}}人</view>
+            <button class="book-btn {{item.current_count >= item.max_capacity ? 'full' : ''}}" catchtap="goToBooking" data-schedule="{{item}}" disabled="{{item.current_count >= item.max_capacity}}">
+              {{item.current_count >= item.max_capacity ? '已满' : '预约'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 私教空状态 -->
+  <view class="course-list" wx:if="{{courseType === 'private'}}">
+    <view class="empty-state private-empty">
+      <text class="empty-icon">🤸</text>
+      <text class="empty-text">私教课需线下预约</text>
+      <text class="empty-sub">请联系老师安排专属上课时间</text>
+      <view class="contact-btn" bindtap="callPhone">
+        <text>📞 立即联系</text>
+      </view>
+    </view>
+  </view>
+
+</view>

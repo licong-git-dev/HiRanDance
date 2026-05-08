@@ -1,0 +1,794 @@
+/* pages/my-bookings/my-bookings.wxss */
+.page-my-bookings {
+  padding-bottom: 60rpx;
+  min-height: 100vh;
+}
+
+/* 统计卡片 */
+.stats-card {
+  padding: 24rpx;
+}
+
+.stats-header {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #334155;
+}
+
+.stats-icon {
+  font-size: 28rpx;
+}
+
+.stats-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stat-number {
+  font-size: 44rpx;
+  font-weight: 800;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: #334155;
+}
+
+/* Tab 切换 */
+.tabs-wrapper {
+  padding: 24rpx 30rpx;
+  position: sticky;
+  top: 0;
+  background: #0f172a;
+  z-index: 10;
+}
+
+.tabs-container {
+  display: flex;
+  background: #1e293b;
+  border-radius: 16rpx;
+  padding: 8rpx;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 16rpx 12rpx;
+  border-radius: 12rpx;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.tab-item.active {
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+}
+
+.tab-icon {
+  font-size: 24rpx;
+}
+
+.tab-label {
+  font-size: 26rpx;
+  color: #94a3b8;
+}
+
+.tab-item.active .tab-label {
+  color: #fff;
+  font-weight: 600;
+}
+
+.tab-badge {
+  position: absolute;
+  top: 4rpx;
+  right: 12rpx;
+  background: #ef4444;
+  color: #fff;
+  font-size: 18rpx;
+  min-width: 28rpx;
+  height: 28rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6rpx;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #334155;
+  border-top-color: #ec4899;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #94a3b8;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+}
+
+.empty-icon-wrapper {
+  width: 160rpx;
+  height: 160rpx;
+  background: #1e293b;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #64748b;
+}
+
+/* 预约列表 */
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.booking-item {
+  padding: 24rpx;
+}
+
+/* 预约头部 */
+.booking-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #334155;
+}
+
+.course-icon-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+}
+
+.course-icon {
+  font-size: 40rpx;
+}
+
+.booking-info {
+  flex: 1;
+}
+
+.course-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+
+.instructor-name {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+/* 状态标签 */
+.status-tag {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 22rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.status-icon {
+  font-size: 18rpx;
+}
+
+.status-tag.confirmed {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.status-tag.cancelled {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+}
+
+.status-tag.completed {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+
+/* 预约详情 */
+.booking-details {
+  padding: 20rpx 0;
+}
+
+.detail-row {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.detail-item {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+}
+
+.detail-icon {
+  font-size: 24rpx;
+  margin-top: 2rpx;
+}
+
+.detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.detail-label {
+  font-size: 22rpx;
+  color: #64748b;
+}
+
+.detail-value {
+  font-size: 26rpx;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.detail-value.credits {
+  color: #ec4899;
+  font-weight: 600;
+}
+
+.friendly-date {
+  background: #334155;
+  color: #94a3b8;
+  font-size: 20rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 6rpx;
+}
+
+.friendly-date.today {
+  background: rgba(236, 72, 153, 0.2);
+  color: #ec4899;
+}
+
+.schedule-date {
+  font-size: 22rpx;
+  color: #64748b;
+}
+
+/* 评价区域 */
+.rating-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #334155;
+}
+
+.rating-display {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.rating-label {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.rating-stars {
+  display: flex;
+  gap: 4rpx;
+}
+
+.star {
+  font-size: 28rpx;
+}
+
+/* 取消原因 */
+.cancel-reason {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 20rpx;
+  background: rgba(148, 163, 184, 0.1);
+  border-radius: 12rpx;
+  margin-top: 16rpx;
+}
+
+.reason-label {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.reason-text {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+/* 操作按钮区域 */
+.booking-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #334155;
+}
+
+.action-tips {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+  color: #64748b;
+}
+
+.btn-cancel {
+  color: #ef4444 !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+.btn-cancel:active {
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* 底部提示 */
+.bottom-tips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 40rpx 30rpx;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+/* 图标尺寸 */
+.icon-xs {
+  font-size: 20rpx;
+}
+
+/* 颜色 */
+.text-pink {
+  color: #ec4899;
+}
+
+.text-green {
+  color: #22c55e;
+}
+
+.text-gray {
+  color: #94a3b8;
+}
+
+.text-cyan {
+  color: #06b6d4;
+}
+
+/* 渐变色 */
+.gradient-pink {
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+}
+
+.gradient-orange {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+}
+
+.gradient-cyan {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+}
+
+.gradient-red {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.gradient-rose {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+}
+
+.gradient-green {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.gradient-blue {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+/* 按钮样式补充 */
+.btn-md {
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+}
+
+/* 操作按钮组 */
+.action-btns {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.btn-checkin {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+}
+
+.checkin-status {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.checkin-status.checked {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+/* 评价弹窗 */
+.rating-input-section {
+  text-align: center;
+  padding: 30rpx 0;
+}
+
+.rating-label-text {
+  font-size: 26rpx;
+  color: #94a3b8;
+  margin-bottom: 16rpx;
+}
+
+.rating-stars-input {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: 12rpx;
+}
+
+.star-btn {
+  padding: 10rpx;
+}
+
+.star-icon {
+  font-size: 52rpx;
+  color: #475569;
+}
+
+.star-icon.active {
+  color: #fbbf24;
+}
+
+.rating-score-text {
+  font-size: 28rpx;
+  color: #ec4899;
+  font-weight: bold;
+}
+
+.comment-section {
+  margin-bottom: 30rpx;
+}
+
+.comment-input {
+  width: 100%;
+  height: 160rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid #334155;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  color: #f8fafc;
+  font-size: 28rpx;
+  margin-top: 12rpx;
+  box-sizing: border-box;
+}
+
+.rating-submit {
+  padding: 0 0 20rpx;
+}
+
+.rating-submit .btn {
+  width: 100%;
+}
+
+/* 签到弹窗 */
+.checkin-modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.checkin-modal {
+  width: 100%;
+  background: #1e293b;
+  border-radius: 32rpx 32rpx 0 0;
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #334155;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.modal-close {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  font-size: 28rpx;
+  color: #94a3b8;
+}
+
+.modal-body {
+  padding: 30rpx;
+}
+
+/* 签到课程信息 */
+.checkin-course {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.checkin-course .course-icon-wrapper {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkin-course .course-icon {
+  font-size: 36rpx;
+}
+
+.checkin-course .course-info {
+  flex: 1;
+}
+
+.checkin-course .course-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 6rpx;
+}
+
+.checkin-course .course-meta {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+/* 签到码 */
+.checkin-code-section {
+  text-align: center;
+  padding: 40rpx 30rpx;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+  border-radius: 20rpx;
+  border: 2rpx solid rgba(16, 185, 129, 0.3);
+  margin-bottom: 30rpx;
+}
+
+.code-label {
+  font-size: 26rpx;
+  color: #94a3b8;
+  margin-bottom: 16rpx;
+}
+
+.code-value {
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #10b981;
+  letter-spacing: 8rpx;
+  margin-bottom: 20rpx;
+  font-family: 'Courier New', monospace;
+}
+
+.code-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.countdown-text {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.countdown-bar {
+  width: 200rpx;
+  height: 6rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3rpx;
+  overflow: hidden;
+}
+
+.countdown-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #06b6d4);
+  border-radius: 3rpx;
+  transition: width 1s linear;
+}
+
+/* 签到方式 */
+.checkin-methods {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.method-title {
+  font-size: 26rpx;
+  color: #94a3b8;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.05);
+}
+
+.method-list {
+  padding: 0;
+}
+
+.method-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.05);
+}
+
+.method-item:last-child {
+  border-bottom: none;
+}
+
+.method-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.method-info {
+  flex: 1;
+}
+
+.method-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 4rpx;
+}
+
+.method-desc {
+  font-size: 22rpx;
+  color: #64748b;
+}
+
+.method-arrow {
+  font-size: 32rpx;
+  color: #64748b;
+}
+
+/* 弹窗底部 */
+.modal-footer {
+  padding: 20rpx 30rpx 40rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.checkin-tips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+  color: #64748b;
+}

@@ -1,0 +1,488 @@
+/* pages/teacher/schedule/schedule.wxss */
+.page-schedule {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  padding-bottom: 140rpx;
+}
+
+/* 顶部统计 */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 30rpx 40rpx;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #fff;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 日期选择器 */
+.date-picker {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.05);
+}
+
+.date-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.date-list {
+  display: inline-flex;
+  padding: 0 24rpx;
+  gap: 16rpx;
+}
+
+.date-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 28rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s;
+  position: relative;
+  min-width: 100rpx;
+}
+
+.date-item.active {
+  background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+  box-shadow: 0 8rpx 24rpx rgba(236, 72, 153, 0.3);
+}
+
+.date-item.today:not(.active) {
+  border: 2rpx solid #ec4899;
+}
+
+.date-item.today .day-name {
+  color: #ec4899;
+}
+
+.date-item.active .day-name,
+.date-item.active .day-num {
+  color: #fff;
+}
+
+.day-name {
+  font-size: 24rpx;
+  color: #94a3b8;
+  margin-bottom: 8rpx;
+}
+
+.day-num {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.month-label {
+  position: absolute;
+  top: -16rpx;
+  right: -8rpx;
+  font-size: 18rpx;
+  color: #94a3b8;
+  background: #1e293b;
+  padding: 2rpx 8rpx;
+  border-radius: 8rpx;
+}
+
+/* 排课列表 */
+.schedule-list {
+  padding: 24rpx;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.list-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.list-count {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.schedule-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+/* 课程头部 */
+.schedule-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.course-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+}
+
+.course-info {
+  flex: 1;
+}
+
+.course-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+
+.course-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.meta-icon {
+  font-size: 20rpx;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 18rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.status-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge.ongoing {
+  background: rgba(251, 146, 60, 0.15);
+  color: #fb923c;
+  animation: pulse 2s infinite;
+}
+
+.status-badge.finished {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* 课程主体 */
+.schedule-body {
+  padding: 20rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.time-section {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.time-icon {
+  font-size: 32rpx;
+}
+
+.time-info {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.time-range {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.time-duration {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.capacity-section {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+}
+
+.capacity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.capacity-label {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.capacity-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #22c55e;
+}
+
+.capacity-value.nearly-full {
+  color: #f59e0b;
+}
+
+.capacity-value.full {
+  color: #ef4444;
+}
+
+.capacity-bar {
+  height: 12rpx;
+  background: #334155;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.capacity-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #22c55e);
+  border-radius: 6rpx;
+  transition: width 0.3s;
+}
+
+.income-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 16rpx;
+}
+
+.income-label {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.income-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #10b981;
+}
+
+/* 操作按钮 */
+.schedule-actions {
+  display: flex;
+  gap: 16rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.action-btn.outline {
+  background: transparent;
+  border: 2rpx solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+  color: #fff;
+  border: none;
+}
+
+.btn-icon {
+  font-size: 24rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon-wrap {
+  width: 160rpx;
+  height: 160rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #64748b;
+  margin-bottom: 40rpx;
+}
+
+.btn-add {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+  color: #fff;
+  border: none;
+  padding: 24rpx 48rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.add-icon {
+  font-size: 32rpx;
+}
+
+/* 浮动按钮 */
+.fab-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 120rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(236, 72, 153, 0.4);
+}
+
+.fab-icon {
+  font-size: 56rpx;
+  color: #fff;
+  line-height: 1;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.1);
+  border-top-color: #ec4899;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #94a3b8;
+}
+
+/* 渐变色 */
+.gradient-pink {
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+}
+
+.gradient-orange {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+}
+
+.gradient-cyan {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+}
+
+.gradient-rose {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+}
+
+.gradient-green {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}

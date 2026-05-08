@@ -1,0 +1,167 @@
+<!--pages/course-detail/course-detail.wxml-->
+<view class="page-course-detail">
+  <!-- 封面图 -->
+  <view class="course-cover-wrapper">
+    <view class="course-cover-placeholder {{course.gradientClass || 'gradient-pink'}}" wx:if="{{!course.image_url}}">
+      <text class="placeholder-icon">{{course.icon || '💃'}}</text>
+    </view>
+    <image wx:else src="{{course.image_url}}" mode="aspectFill" class="course-cover" binderror="onCoverError"></image>
+    <view class="cover-overlay">
+      <view class="price-tag">
+        <text class="price-symbol">🎫</text>
+        <text class="price-value">{{course.credits || 1}}</text>
+        <text class="price-unit">课时/节</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="course-content px-4">
+    <!-- 课程基本信息 -->
+    <view class="course-header">
+      <view class="text-xl font-bold text-white">{{course.title}}</view>
+      <view class="flex gap-2 mt-3 flex-wrap">
+        <view class="tag tag-pink" wx:for="{{course.tags_list}}" wx:key="*this">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 课程数据 -->
+    <view class="course-stats card mt-4">
+      <view class="stat-item">
+        <text class="stat-icon">⏱️</text>
+        <view class="stat-info">
+          <text class="stat-value">{{course.duration || 90}}</text>
+          <text class="stat-label">分钟</text>
+        </view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-icon">📊</text>
+        <view class="stat-info">
+          <text class="stat-value">{{course.difficulty || '中等'}}</text>
+          <text class="stat-label">难度</text>
+        </view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-icon">🔥</text>
+        <view class="stat-info">
+          <text class="stat-value">{{course.calories || 450}}</text>
+          <text class="stat-label">卡路里</text>
+        </view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-icon">👥</text>
+        <view class="stat-info">
+          <text class="stat-value">{{course.suitable || '成人'}}</text>
+          <text class="stat-label">适合</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 课程特色 -->
+    <view class="section mt-4" wx:if="{{course.features.length > 0}}">
+      <view class="section-title flex items-center gap-2 mb-3">
+        <text class="icon-emoji">✨</text>
+        <text class="text-white font-bold">课程特色</text>
+      </view>
+      <view class="features-grid">
+        <view class="feature-item" wx:for="{{course.features}}" wx:key="text">
+          <text class="feature-icon">{{item.icon}}</text>
+          <text class="feature-text">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 导师信息 -->
+    <view class="section mt-4">
+      <view class="section-title flex items-center gap-2 mb-3">
+        <text class="icon-emoji">⭐</text>
+        <text class="text-white font-bold">授课导师</text>
+      </view>
+      <view class="instructor-card card">
+        <view class="flex items-center gap-3">
+          <view class="instructor-avatar {{instructor.gradientClass || 'gradient-pink'}}">
+            <text class="avatar-text">{{instructor.name[0] || 'L'}}</text>
+          </view>
+          <view class="flex-1">
+            <view class="flex items-center gap-2">
+              <text class="text-white font-bold">{{instructor.name}}</text>
+              <view class="instructor-badge">
+                <text class="icon-emoji-xs">⭐</text>
+                <text>{{instructor.rating}}</text>
+              </view>
+            </view>
+            <view class="text-xs text-gray mt-1">{{instructor.specialty}}</view>
+            <view class="instructor-stats flex gap-3 mt-2">
+              <text class="text-xs text-pink">{{instructor.experience}}经验</text>
+              <text class="text-xs text-gray">|</text>
+              <text class="text-xs text-pink">{{instructor.students}}+学员</text>
+            </view>
+          </view>
+        </view>
+        <view class="text-xs text-gray mt-3 leading-relaxed">{{instructor.intro}}</view>
+      </view>
+    </view>
+
+    <!-- 课程介绍 -->
+    <view class="section mt-4">
+      <view class="section-title flex items-center gap-2 mb-3">
+        <text class="icon-emoji">📖</text>
+        <text class="text-white font-bold">课程介绍</text>
+      </view>
+      <view class="card">
+        <view class="text-sm text-gray leading-relaxed">{{course.description || '暂无介绍'}}</view>
+      </view>
+    </view>
+
+    <!-- 可预约时间 -->
+    <view class="section mt-4">
+      <view class="section-title flex items-center gap-2 mb-3">
+        <text class="icon-emoji">📅</text>
+        <text class="text-white font-bold">可预约时间</text>
+      </view>
+      <view class="schedule-list">
+        <view class="schedule-item card" wx:for="{{schedules}}" wx:key="id">
+          <view class="flex justify-between items-center">
+            <view class="schedule-info">
+              <view class="flex items-center gap-2">
+                <view class="schedule-date-tag {{item.friendlyDate === '今天' ? 'today' : ''}}">{{item.friendlyDate}}</view>
+                <text class="text-white text-sm font-bold">{{item.timeRange}}</text>
+              </view>
+              <view class="flex items-center gap-2 mt-2">
+                <text class="icon-emoji-xs">📍</text>
+                <text class="text-xs text-gray">{{item.location}}</text>
+                <view class="capacity-bar">
+                  <view class="capacity-fill" style="width: {{item.current_count / item.max_capacity * 100}}%"></view>
+                </view>
+                <text class="text-xs {{item.status === 'full' ? 'text-red' : item.status === 'few' ? 'text-orange' : 'text-gray'}}">{{item.current_count}}/{{item.max_capacity}}</text>
+              </view>
+            </view>
+            <button
+              class="btn btn-primary btn-sm {{item.status === 'full' ? 'btn-disabled' : ''}}"
+              catchtap="goToBooking"
+              data-schedule="{{item}}"
+              disabled="{{item.status === 'full'}}"
+            >
+              {{item.status === 'full' ? '已满' : item.status === 'few' ? '抢位' : '预约'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部预约栏 -->
+  <view class="bottom-bar">
+    <view class="bottom-left">
+      <view class="flex items-center gap-1">
+        <text class="price-symbol-lg">🎫</text>
+        <text class="price-value-lg">{{course.credits || 1}}</text>
+        <text class="text-xs text-gray"> 课时/节</text>
+      </view>
+      <text class="text-xs text-gray">余额充足可直接预约</text>
+    </view>
+    <button class="btn btn-primary btn-lg" bindtap="scrollToSchedule">立即预约</button>
+  </view>
+</view>

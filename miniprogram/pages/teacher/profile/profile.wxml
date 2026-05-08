@@ -1,0 +1,183 @@
+<!--pages/teacher/profile/profile.wxml-->
+<view class="page-teacher-profile">
+  <!-- 用户信息卡片 -->
+  <view class="profile-card">
+    <view class="profile-bg"></view>
+    <view class="profile-content">
+      <view class="avatar-wrap">
+        <image wx:if="{{userInfo.avatar}}" src="{{userInfo.avatar}}" class="avatar" mode="aspectFill"></image>
+        <view wx:else class="avatar-placeholder gradient-purple">
+          {{userInfo.nickname ? userInfo.nickname[0] : '师'}}
+        </view>
+        <view class="role-badge">
+          <text class="badge-icon">👩‍🏫</text>
+          <text>老师</text>
+        </view>
+      </view>
+      <view class="user-info">
+        <view class="nickname">{{userInfo.nickname || '未设置昵称'}}</view>
+        <view class="specialty" wx:if="{{userInfo.specialty}}">{{userInfo.specialty}}</view>
+        <view class="user-tags">
+          <view class="user-tag" wx:if="{{userInfo.experience}}">
+            <text class="tag-icon">⏰</text>
+            <text>{{userInfo.experience}}经验</text>
+          </view>
+          <view class="user-tag rating">
+            <text class="tag-icon">⭐</text>
+            <text>{{stats.rating || 4.9}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-grid">
+    <view class="stat-card" bindtap="goToSchedule">
+      <view class="stat-icon-wrap gradient-pink">
+        <text class="stat-icon">📅</text>
+      </view>
+      <view class="stat-info">
+        <view class="stat-value">{{stats.thisWeekClasses}}</view>
+        <view class="stat-label">本周排课</view>
+      </view>
+    </view>
+    <view class="stat-card" bindtap="goToCourses">
+      <view class="stat-icon-wrap gradient-purple">
+        <text class="stat-icon">📚</text>
+      </view>
+      <view class="stat-info">
+        <view class="stat-value">{{stats.totalCourses}}</view>
+        <view class="stat-label">开设课程</view>
+      </view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-icon-wrap gradient-cyan">
+        <text class="stat-icon">👥</text>
+      </view>
+      <view class="stat-info">
+        <view class="stat-value">{{stats.totalStudents}}</view>
+        <view class="stat-label">累计学员</view>
+      </view>
+    </view>
+    <view class="stat-card" bindtap="goToIncome">
+      <view class="stat-icon-wrap gradient-green">
+        <text class="stat-icon">💰</text>
+      </view>
+      <view class="stat-info">
+        <view class="stat-value">¥{{stats.thisMonthIncome}}</view>
+        <view class="stat-label">本月收入</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日排课 -->
+  <view class="section" wx:if="{{todaySchedules.length > 0}}">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="section-icon">📅</text>
+        <text>今日排课</text>
+        <view class="schedule-count">{{todaySchedules.length}}节</view>
+      </view>
+      <view class="section-more" bindtap="goToSchedule">
+        <text>全部</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="today-schedules">
+      <view class="schedule-card" wx:for="{{todaySchedules}}" wx:key="id">
+        <view class="schedule-left">
+          <view class="course-icon {{item.gradientClass || 'gradient-pink'}}">
+            <text>{{item.icon || '💃'}}</text>
+          </view>
+          <view class="schedule-info">
+            <view class="schedule-title">{{item.course_title}}</view>
+            <view class="schedule-meta">
+              <text class="meta-time">{{item.timeRange}}</text>
+              <text class="meta-divider">|</text>
+              <text class="meta-location">{{item.location}}</text>
+            </view>
+            <view class="schedule-students">
+              <view class="students-bar">
+                <view class="students-fill" style="width: {{item.booked_count / item.max_capacity * 100}}%"></view>
+              </view>
+              <text class="students-text">{{item.booked_count}}/{{item.max_capacity}}人</text>
+            </view>
+          </view>
+        </view>
+        <view class="schedule-actions">
+          <button class="action-btn-sm" catchtap="viewScheduleDetail" data-id="{{item.id}}">名单</button>
+          <button class="action-btn-sm primary" catchtap="startCheckin" data-id="{{item.id}}">签到</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷功能 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="section-icon">⚡</text>
+        <text>快捷功能</text>
+      </view>
+    </view>
+    <view class="quick-actions">
+      <view class="quick-action" bindtap="goToSchedule">
+        <view class="action-icon gradient-pink">📅</view>
+        <text class="action-text">我的排课</text>
+      </view>
+      <view class="quick-action" bindtap="goToIncome">
+        <view class="action-icon gradient-green">💰</view>
+        <text class="action-text">收入统计</text>
+      </view>
+      <view class="quick-action" bindtap="goToCourses">
+        <view class="action-icon gradient-purple">📚</view>
+        <text class="action-text">发布课程</text>
+      </view>
+      <view class="quick-action" bindtap="goToStudents">
+        <view class="action-icon gradient-cyan">👥</view>
+        <text class="action-text">学员管理</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近动态 -->
+  <view class="section" wx:if="{{recentActivity.length > 0}}">
+    <view class="section-header">
+      <view class="section-title">
+        <text class="section-icon">🔔</text>
+        <text>最近动态</text>
+      </view>
+    </view>
+    <view class="activity-list">
+      <view class="activity-item" wx:for="{{recentActivity}}" wx:key="id">
+        <view class="activity-icon">{{item.icon}}</view>
+        <view class="activity-content">
+          <view class="activity-text">{{item.text}}</view>
+          <view class="activity-time">{{item.time}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 其他选项 -->
+  <view class="section">
+    <view class="menu-list">
+      <view class="menu-item" bindtap="switchToStudent">
+        <view class="menu-left">
+          <text class="menu-icon">👤</text>
+          <text class="menu-text">切换到学生视角</text>
+        </view>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="logout">
+      <text class="logout-icon">🚪</text>
+      <text>退出登录</text>
+    </button>
+  </view>
+</view>

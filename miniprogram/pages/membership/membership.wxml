@@ -1,0 +1,132 @@
+<!--pages/membership/membership.wxml-->
+<view class="page-membership">
+
+  <!-- 工作室头部 Banner -->
+  <view class="studio-banner">
+    <view class="banner-bg gradient-pink"></view>
+    <view class="banner-content">
+      <view class="studio-logo">💃</view>
+      <view class="studio-name">Hi~燃舞舞</view>
+      <view class="studio-slogan">您学到的不仅是舞蹈——更是一种人生态度</view>
+    </view>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="section px-4 mt-4">
+    <view class="section-header">
+      <text class="section-icon">📞</text>
+      <text class="section-title">联系我们</text>
+    </view>
+    <view class="contact-card card">
+      <view class="contact-item" bindtap="callPhone">
+        <view class="contact-icon gradient-pink">📱</view>
+        <view class="contact-info">
+          <view class="contact-label">门店电话</view>
+          <view class="contact-value">189 0868 9819</view>
+        </view>
+        <view class="contact-action">拨打</view>
+      </view>
+      <view class="contact-divider"></view>
+      <view class="contact-item" bindtap="copyAddress">
+        <view class="contact-icon gradient-purple">📍</view>
+        <view class="contact-info">
+          <view class="contact-label">门店地址</view>
+          <view class="contact-value">鄂州市燕矶二期安置小区A2-5栋7号商铺</view>
+        </view>
+        <view class="contact-action">复制</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开设课程 -->
+  <view class="section px-4 mt-4">
+    <view class="section-header">
+      <text class="section-icon">🎵</text>
+      <text class="section-title">开设课程</text>
+    </view>
+    <view class="course-tags">
+      <view class="course-tag tag-hip">街舞 HipHop</view>
+      <view class="course-tag tag-jazz">爵士 Jazz</view>
+      <view class="course-tag tag-chinese">中国舞</view>
+      <view class="course-tag tag-kpop">韩舞 K-Pop</view>
+      <view class="course-tag tag-ballet">芭蕾基础</view>
+      <view class="course-tag tag-kids">少儿舞蹈</view>
+    </view>
+  </view>
+
+  <!-- 课时套餐（仅供参考） -->
+  <view class="section px-4 mt-4">
+    <view class="section-header">
+      <text class="section-icon">🎫</text>
+      <text class="section-title">课时套餐</text>
+      <text class="section-note">（线下咨询办理）</text>
+    </view>
+    <view class="packages-info">
+      <view class="package-info-item {{item.highlight ? 'highlight' : ''}}" wx:for="{{packages}}" wx:key="id">
+        <view class="pkg-tag" wx:if="{{item.tagText}}">{{item.tagText}}</view>
+        <view class="pkg-header">
+          <view class="pkg-icon">{{item.icon || '🎫'}}</view>
+          <view class="pkg-name">{{item.name}}</view>
+        </view>
+        <view class="pkg-credits">包含 <text class="credits-num">{{item.credits}}</text> 课时</view>
+        <view class="pkg-benefits">
+          <view class="pkg-benefit" wx:for="{{item.benefits_list}}" wx:for-item="b" wx:key="*this">
+            <text class="benefit-check">✓</text>
+            <text>{{b}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="consult-hint">
+      <text class="hint-icon">💡</text>
+      <text class="hint-text">如需办理课时套餐，请拨打门店电话或到店咨询</text>
+    </view>
+  </view>
+
+  <!-- 专属福利 -->
+  <view class="section px-4 mt-4">
+    <view class="section-header">
+      <text class="section-icon">🎁</text>
+      <text class="section-title">学员福利</text>
+    </view>
+    <view class="benefits-grid">
+      <view class="benefit-card card">
+        <view class="benefit-icon gradient-pink"><text>👗</text></view>
+        <view class="benefit-info">
+          <view class="text-white font-bold text-sm">赠送舞服</view>
+          <view class="text-xs text-gray mt-1">开业期间报名赠送舞服</view>
+        </view>
+      </view>
+      <view class="benefit-card card">
+        <view class="benefit-icon gradient-orange"><text>🎂</text></view>
+        <view class="benefit-info">
+          <view class="text-white font-bold text-sm">生日免费课</view>
+          <view class="text-xs text-gray mt-1">生日当月享免费体验课</view>
+        </view>
+      </view>
+      <view class="benefit-card card">
+        <view class="benefit-icon gradient-cyan"><text>🎁</text></view>
+        <view class="benefit-info">
+          <view class="text-white font-bold text-sm">赠送礼品</view>
+          <view class="text-xs text-gray mt-1">报名送学习大礼包</view>
+        </view>
+      </view>
+      <view class="benefit-card card">
+        <view class="benefit-icon gradient-purple"><text>💰</text></view>
+        <view class="benefit-info">
+          <view class="text-white font-bold text-sm">优惠折扣</view>
+          <view class="text-xs text-gray mt-1">老生介绍新生享专属折扣</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 到店咨询按钮 -->
+  <view class="px-4 mt-6 mb-8">
+    <view class="consult-btn" bindtap="callPhone">
+      <text class="consult-btn-icon">📞</text>
+      <text class="consult-btn-text">立即拨打电话咨询</text>
+    </view>
+  </view>
+
+</view>

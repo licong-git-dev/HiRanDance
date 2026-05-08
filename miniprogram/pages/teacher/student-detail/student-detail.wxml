@@ -1,0 +1,148 @@
+<!--pages/teacher/student-detail/student-detail.wxml-->
+<view class="page-student-detail">
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:if="{{!loading && student}}">
+    <!-- 学生信息头部 -->
+    <view class="profile-header">
+      <view class="profile-bg gradient-pink"></view>
+      <view class="profile-content">
+        <view class="avatar-wrap">
+          <view class="avatar gradient-purple">
+            <text>{{student.nickname[0] || '学'}}</text>
+          </view>
+        </view>
+        <view class="profile-name">{{student.nickname}}</view>
+        <view class="profile-phone">{{student.phone || '未绑定手机'}}</view>
+        <view class="profile-tags">
+          <view class="tag tag-pink">{{student.membershipLevel || '普通会员'}}</view>
+          <view class="tag tag-green" wx:if="{{student.role === 'student'}}">学生</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 统计卡片 -->
+    <view class="stats-row">
+      <view class="stat-item">
+        <view class="stat-value text-pink">{{student.balance || 0}}</view>
+        <view class="stat-label">剩余课时</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{student.totalClasses || 0}}</view>
+        <view class="stat-label">累计上课</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{student.thisMonthClasses || 0}}</view>
+        <view class="stat-label">本月上课</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value text-green">{{student.attendanceRate || 0}}%</view>
+        <view class="stat-label">出勤率</view>
+      </view>
+    </view>
+
+    <!-- 快捷操作 -->
+    <view class="action-btns">
+      <view class="action-btn" bindtap="callStudent">
+        <text class="action-icon">📞</text>
+        <text>拨打电话</text>
+      </view>
+      <view class="action-btn" bindtap="sendNotice">
+        <text class="action-icon">🔔</text>
+        <text>发送提醒</text>
+      </view>
+    </view>
+
+    <!-- Tab 切换 -->
+    <view class="tab-bar">
+      <view class="tab-item {{activeTab === 'info' ? 'active' : ''}}" bindtap="switchTab" data-tab="info">基本信息</view>
+      <view class="tab-item {{activeTab === 'bookings' ? 'active' : ''}}" bindtap="switchTab" data-tab="bookings">预约记录</view>
+      <view class="tab-item {{activeTab === 'attendance' ? 'active' : ''}}" bindtap="switchTab" data-tab="attendance">出勤记录</view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="tab-content" wx:if="{{activeTab === 'info'}}">
+      <view class="info-card card">
+        <view class="info-row">
+          <text class="info-label">昵称</text>
+          <text class="info-value">{{student.nickname}}</text>
+        </view>
+        <view class="divider"></view>
+        <view class="info-row">
+          <text class="info-label">手机号</text>
+          <text class="info-value">{{student.phone || '未绑定'}}</text>
+        </view>
+        <view class="divider"></view>
+        <view class="info-row">
+          <text class="info-label">会员等级</text>
+          <text class="info-value">{{student.membershipLevel || '普通会员'}}</text>
+        </view>
+        <view class="divider"></view>
+        <view class="info-row">
+          <text class="info-label">剩余课时</text>
+          <text class="info-value text-pink">{{student.balance || 0}}</text>
+        </view>
+        <view class="divider"></view>
+        <view class="info-row">
+          <text class="info-label">积分</text>
+          <text class="info-value">{{student.points || 0}}</text>
+        </view>
+        <view class="divider"></view>
+        <view class="info-row">
+          <text class="info-label">注册时间</text>
+          <text class="info-value">{{student.createdAt || '-'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 预约记录 -->
+    <view class="tab-content" wx:if="{{activeTab === 'bookings'}}">
+      <view class="empty-state" wx:if="{{bookings.length === 0}}">
+        <text class="empty-icon">📋</text>
+        <text class="empty-text">暂无预约记录</text>
+      </view>
+      <view class="booking-card card" wx:for="{{bookings}}" wx:key="id">
+        <view class="booking-header">
+          <view class="booking-icon">{{item.course_icon || '💃'}}</view>
+          <view class="booking-info">
+            <view class="booking-title">{{item.course_title}}</view>
+            <view class="booking-time text-gray text-sm">{{item.date}} {{item.start_time}}-{{item.end_time}}</view>
+          </view>
+          <view class="status-tag {{item.status === 'completed' ? 'completed' : item.status === 'confirmed' ? 'confirmed' : 'pending'}}">
+            <text wx:if="{{item.status === 'completed'}}">已完成</text>
+            <text wx:elif="{{item.status === 'confirmed'}}">已确认</text>
+            <text wx:elif="{{item.status === 'cancelled'}}">已取消</text>
+            <text wx:else>待确认</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 出勤记录 -->
+    <view class="tab-content" wx:if="{{activeTab === 'attendance'}}">
+      <view class="empty-state" wx:if="{{bookings.length === 0}}">
+        <text class="empty-icon">📊</text>
+        <text class="empty-text">暂无出勤记录</text>
+      </view>
+      <view class="attendance-card card" wx:for="{{bookings}}" wx:key="id" wx:if="{{item.check_status}}">
+        <view class="attendance-left">
+          <view class="attendance-icon">{{item.course_icon || '💃'}}</view>
+          <view class="attendance-info">
+            <view class="attendance-title">{{item.course_title}}</view>
+            <view class="attendance-date text-gray text-sm">{{item.date}}</view>
+          </view>
+        </view>
+        <view class="check-tag {{item.check_status}}">
+          <text wx:if="{{item.check_status === 'checked'}}">已签到</text>
+          <text wx:elif="{{item.check_status === 'late'}}">迟到</text>
+          <text wx:elif="{{item.check_status === 'absent'}}">缺勤</text>
+          <text wx:else>未签到</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

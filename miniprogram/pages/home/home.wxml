@@ -1,0 +1,233 @@
+<!--pages/home/home.wxml-->
+<view class="page-home">
+
+  <!-- 顶部品牌栏 -->
+  <view class="top-bar">
+    <view class="brand">
+      <view class="brand-name">Hi~燃舞舞</view>
+      <view class="brand-sub">HI·RAN DANCE STUDIO</view>
+    </view>
+    <view class="location-pill" bindtap="goToAbout">
+      <text class="loc-dot">📍</text>
+      <text class="loc-text">湖北·鄂州燕矶店</text>
+    </view>
+  </view>
+
+  <!-- 英雄 Banner -->
+  <view class="hero-wrapper">
+    <swiper class="hero-swiper" indicator-dots="{{true}}" indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#ec4899" autoplay="{{true}}" interval="{{4500}}" circular="{{true}}" duration="{{600}}">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <view class="hero-item" style="{{item.image ? '' : 'background:' + item.gradient}}">
+          <image class="hero-bg" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}"></image>
+          <view class="hero-overlay"></view>
+          <view class="hero-glass">
+            <view class="hero-tag">{{item.tag}}</view>
+            <view class="hero-title">{{item.title}}</view>
+            <view class="hero-desc">{{item.desc}}</view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <!-- 跑马灯公告 -->
+    <view class="notice-pill">
+      <text class="notice-icon">📢</text>
+      <swiper class="notice-swiper" vertical="{{true}}" autoplay="{{true}}" circular="{{true}}" interval="{{3000}}" duration="{{400}}">
+        <swiper-item wx:for="{{notices}}" wx:key="id" wx:for-item="notice">
+          <text class="notice-text">{{notice.content}}</text>
+        </swiper-item>
+      </swiper>
+    </view>
+  </view>
+
+  <!-- 4宫格快捷入口 -->
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="goToCourses" data-category="">
+      <view class="quick-icon q-pink">
+        <text>🗓</text>
+      </view>
+      <text class="quick-label">立即约课</text>
+    </view>
+    <view class="quick-item" bindtap="goToTeachers">
+      <view class="quick-icon q-purple">
+        <text>⭐</text>
+      </view>
+      <text class="quick-label">明星老师</text>
+    </view>
+    <view class="quick-item" bindtap="goToAbout">
+      <view class="quick-icon q-orange">
+        <text>🏠</text>
+      </view>
+      <text class="quick-label">关于我们</text>
+    </view>
+    <view class="quick-item" bindtap="goToNotice">
+      <view class="quick-icon q-teal">
+        <text>📣</text>
+      </view>
+      <text class="quick-label">最新公告</text>
+    </view>
+  </view>
+
+  <!-- 新手引导 -->
+  <view class="guide-section">
+    <view class="guide-title">
+      <text class="guide-title-text">✦ 新手指南</text>
+    </view>
+    <view class="guide-steps">
+      <view class="guide-step">
+        <view class="step-num">1</view>
+        <view class="step-line"></view>
+        <view class="step-text">新人专享</view>
+      </view>
+      <view class="step-arrow">›</view>
+      <view class="guide-step">
+        <view class="step-num">2</view>
+        <view class="step-line"></view>
+        <view class="step-text">课表预约</view>
+      </view>
+      <view class="step-arrow">›</view>
+      <view class="guide-step">
+        <view class="step-num">3</view>
+        <view class="step-line"></view>
+        <view class="step-text">到店上课</view>
+      </view>
+    </view>
+    <view class="guide-cta" bindtap="goToAbout">
+      <text>📞 联系客服咨询</text>
+    </view>
+  </view>
+
+  <!-- 本周热门课程 -->
+  <view class="section">
+    <view class="sec-header">
+      <view class="sec-left">
+        <view class="sec-dot"></view>
+        <text class="sec-title">本周热门</text>
+      </view>
+      <view class="sec-more" bindtap="goToCourses" data-category="">
+        <text>全部课程</text>
+        <text class="more-arrow">›</text>
+      </view>
+    </view>
+
+    <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="course-scroll">
+      <view class="course-row">
+        <view class="course-card" wx:for="{{hotCourses}}" wx:key="id" bindtap="goToCourseDetail" data-id="{{item.id}}">
+          <view class="course-thumb {{item.image ? '' : (item.gradientClass || 'gradient-pink')}}">
+            <image class="thumb-img" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}"></image>
+            <text class="thumb-icon" wx:else>{{item.icon || '💃'}}</text>
+            <view class="thumb-overlay"></view>
+            <view class="thumb-category">{{item.categoryText}}</view>
+          </view>
+          <view class="course-body">
+            <view class="course-name">{{item.title}}</view>
+            <view class="course-teacher">
+              <text class="teacher-dot">●</text>
+              <text>{{item.instructor}}</text>
+            </view>
+            <view class="course-footer">
+              <view class="course-tags">
+                <text class="ctag" wx:for="{{item.tags_list}}" wx:for-item="tag" wx:key="*this" wx:if="{{index < 2}}">{{tag}}</text>
+              </view>
+              <text class="course-credits">🎫{{item.credits || 1}}课时</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 明星导师 -->
+  <view class="section">
+    <view class="sec-header">
+      <view class="sec-left">
+        <view class="sec-dot"></view>
+        <text class="sec-title">明星导师</text>
+      </view>
+      <view class="sec-more" bindtap="goToTeachers">
+        <text>查看全部</text>
+        <text class="more-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="teacher-grid">
+      <view class="teacher-item" wx:for="{{teachers}}" wx:key="id" bindtap="goToTeacherDetail" data-id="{{item.id}}">
+        <view class="teacher-avatar {{item.gradientClass}}">
+          <text class="avatar-char">{{item.name[0]}}</text>
+          <view class="avatar-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+        </view>
+        <view class="teacher-name">{{item.name}}</view>
+        <view class="teacher-spec">{{item.specialty}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开业特惠 -->
+  <view class="section promo-section">
+    <view class="sec-header">
+      <view class="sec-left">
+        <view class="sec-dot"></view>
+        <text class="sec-title">开业特惠</text>
+      </view>
+    </view>
+    <view class="promo-cards">
+      <view class="promo-card promo-a" bindtap="goToAbout">
+        <view class="promo-badge">新人专享</view>
+        <view class="promo-main">新人体验课</view>
+        <view class="promo-sub">两节精品小班课</view>
+        <text class="promo-deco">💎</text>
+      </view>
+      <view class="promo-card promo-b" bindtap="goToAbout">
+        <view class="promo-badge">开业福利</view>
+        <view class="promo-main">赠舞服礼包</view>
+        <view class="promo-sub">报名即赠学习大礼包</view>
+        <text class="promo-deco">🎁</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 门店信息 -->
+  <view class="section store-section">
+    <view class="sec-header">
+      <view class="sec-left">
+        <view class="sec-dot"></view>
+        <text class="sec-title">门店信息</text>
+      </view>
+    </view>
+    <view class="store-card">
+      <view class="store-top">
+        <view class="store-info">
+          <view class="store-name">Hi~燃舞舞 (旗舰店)</view>
+          <view class="store-addr">湖北省鄂州市鄂城区燕矶镇舞蹈中心2楼</view>
+        </view>
+        <view class="store-open">营业中</view>
+      </view>
+      <view class="store-rows">
+        <view class="store-row">
+          <text class="sr-icon">⏰</text>
+          <text class="sr-text">营业时间 10:00 - 22:00</text>
+        </view>
+        <view class="store-row">
+          <text class="sr-icon">📞</text>
+          <text class="sr-text">咨询电话 189-0868-9819</text>
+        </view>
+      </view>
+      <view class="store-tags">
+        <text class="stag">🅿️ 免费停车</text>
+        <text class="stag">🚿 独立更衣室</text>
+        <text class="stag">❄️ 中央空调</text>
+        <text class="stag">💧 饮水供应</text>
+      </view>
+      <view class="store-btns">
+        <button class="sbtn sbtn-outline" bindtap="callPhone">
+          <text>📞 电话咨询</text>
+        </button>
+        <button class="sbtn sbtn-primary" bindtap="openMap">
+          <text>📍 导航到店</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-bottom"></view>
+</view>

@@ -1,0 +1,271 @@
+<!--pages/admin/finance/finance.wxml-->
+<view class="page-finance">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="header-title">财务管理</view>
+      <view class="header-desc">收款确认与课时发放</view>
+    </view>
+  </view>
+
+  <!-- 标签页切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'overview' ? 'active' : ''}}" bindtap="switchTab" data-tab="overview">
+      <text>收入概览</text>
+    </view>
+    <view class="tab-item {{currentTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+      <text>待确认</text>
+      <view class="tab-badge" wx:if="{{stats.pendingCount > 0}}">{{stats.pendingCount}}</view>
+    </view>
+    <view class="tab-item {{currentTab === 'credits' ? 'active' : ''}}" bindtap="switchTab" data-tab="credits">
+      <text>发放课时</text>
+    </view>
+  </view>
+
+  <!-- 收入概览 -->
+  <view class="tab-content" wx:if="{{currentTab === 'overview'}}">
+    <!-- 周期切换 -->
+    <view class="period-tabs">
+      <view class="period-tab {{period === 'week' ? 'active' : ''}}" bindtap="switchPeriod" data-period="week">本周</view>
+      <view class="period-tab {{period === 'month' ? 'active' : ''}}" bindtap="switchPeriod" data-period="month">本月</view>
+      <view class="period-tab {{period === 'year' ? 'active' : ''}}" bindtap="switchPeriod" data-period="year">本年</view>
+    </view>
+
+    <!-- 收入统计卡片 -->
+    <view class="stats-card">
+      <view class="main-stat">
+        <view class="stat-label">总收入</view>
+        <view class="stat-value">¥{{stats.totalIncome}}</view>
+      </view>
+      <view class="sub-stats">
+        <view class="sub-stat">
+          <view class="sub-icon membership">💳</view>
+          <view class="sub-info">
+            <view class="sub-label">会员卡</view>
+            <view class="sub-value">¥{{stats.membershipIncome}}</view>
+          </view>
+        </view>
+        <view class="sub-stat">
+          <view class="sub-icon course">📚</view>
+          <view class="sub-info">
+            <view class="sub-label">课程</view>
+            <view class="sub-value">¥{{stats.courseIncome}}</view>
+          </view>
+        </view>
+        <view class="sub-stat">
+          <view class="sub-icon refund">↩️</view>
+          <view class="sub-info">
+            <view class="sub-label">退款</view>
+            <view class="sub-value refund">-¥{{stats.refundAmount}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 交易记录 -->
+    <view class="section">
+      <view class="section-header">
+        <text class="section-icon">📋</text>
+        <text class="section-title">交易记录</text>
+      </view>
+      <view class="transaction-list" wx:if="{{transactions.length > 0}}">
+        <view class="transaction-item" wx:for="{{transactions}}" wx:key="id">
+          <view class="trans-icon {{item.type}}">
+            {{item.type === 'membership' ? '💳' : item.type === 'course' ? '📚' : '↩️'}}
+          </view>
+          <view class="trans-info">
+            <view class="trans-desc">{{item.desc}}</view>
+            <view class="trans-meta">{{item.user}} · {{item.time}}</view>
+          </view>
+          <view class="trans-amount {{item.amount < 0 ? 'negative' : ''}}">
+            {{item.amount >= 0 ? '+' : ''}}¥{{item.amount}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 待确认收款 -->
+  <view class="tab-content" wx:if="{{currentTab === 'pending'}}">
+    <view class="pending-list" wx:if="{{pendingOrders.length > 0}}">
+      <view class="pending-card" wx:for="{{pendingOrders}}" wx:key="id" wx:if="{{item.status === 'pending'}}">
+        <view class="pending-header">
+          <view class="pending-user">
+            <view class="user-avatar gradient-pink">
+              <text>{{item.userName[0] || '?'}}</text>
+            </view>
+            <view class="user-info">
+              <view class="user-name">{{item.userName}}</view>
+              <view class="order-no">订单号：{{item.orderNo}}</view>
+            </view>
+          </view>
+          <view class="pending-status">⏳ 待确认</view>
+        </view>
+
+        <view class="pending-body">
+          <view class="package-info">
+            <view class="package-name">{{item.packageName}}</view>
+            <view class="package-credits">{{item.credits}} 课时</view>
+          </view>
+          <view class="package-price">¥{{item.price}}</view>
+        </view>
+
+        <view class="pending-time">
+          <text class="time-icon">🕐</text>
+          <text>提交时间：{{item.createTime}}</text>
+        </view>
+
+        <view class="pending-actions">
+          <view class="action-btn reject" bindtap="rejectOrder" data-id="{{item.id}}">
+            <text>❌</text>
+            <text>拒绝</text>
+          </view>
+          <view class="action-btn confirm" bindtap="confirmOrder" data-id="{{item.id}}">
+            <text>✅</text>
+            <text>确认收款</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 已处理的订单 -->
+    <view class="processed-section" wx:if="{{pendingOrders.length > 0}}">
+      <view class="section-header">
+        <text class="section-icon">📜</text>
+        <text class="section-title">已处理</text>
+      </view>
+      <view class="processed-list">
+        <view class="processed-item {{item.status}}" wx:for="{{pendingOrders}}" wx:key="id" wx:if="{{item.status !== 'pending'}}">
+          <view class="processed-info">
+            <view class="processed-user">{{item.userName}}</view>
+            <view class="processed-desc">{{item.packageName}} · {{item.credits}}课时 · ¥{{item.price}}</view>
+          </view>
+          <view class="processed-status">
+            <text wx:if="{{item.status === 'confirmed'}}">✅ 已确认</text>
+            <text wx:elif="{{item.status === 'rejected'}}">❌ 已拒绝</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{pendingOrders.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无待确认的订单</text>
+    </view>
+  </view>
+
+  <!-- 发放课时 -->
+  <view class="tab-content" wx:if="{{currentTab === 'credits'}}">
+    <!-- 搜索 -->
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索学员姓名或手机号"
+        bindinput="onSearchUser"
+      />
+    </view>
+
+    <!-- 用户列表 -->
+    <view class="users-list">
+      <view class="user-card" wx:for="{{users}}" wx:key="id">
+        <view class="user-left">
+          <view class="user-avatar gradient-{{index % 5 === 0 ? 'pink' : index % 5 === 1 ? 'purple' : index % 5 === 2 ? 'blue' : index % 5 === 3 ? 'cyan' : 'orange'}}">
+            <text>{{item.name[0]}}</text>
+          </view>
+          <view class="user-info">
+            <view class="user-name">{{item.name}}</view>
+            <view class="user-phone">{{item.phone}}</view>
+          </view>
+        </view>
+        <view class="user-right">
+          <view class="user-balance">
+            <text class="balance-value">{{item.balance}}</text>
+            <text class="balance-label">课时</text>
+          </view>
+          <view class="user-actions">
+            <view class="action-btn issue" bindtap="openIssueModal" data-id="{{item.id}}">
+              <text>➕ 发放</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{users.length === 0}}">
+      <text class="empty-icon">👥</text>
+      <text class="empty-text">暂无学员数据</text>
+    </view>
+  </view>
+
+  <!-- 发放课时弹窗 -->
+  <view class="modal-mask" wx:if="{{showIssueModal}}" bindtap="closeIssueModal"></view>
+  <view class="modal-popup {{showIssueModal ? 'show' : ''}}">
+    <view class="modal-header">
+      <text class="modal-title">发放课时</text>
+      <text class="modal-close" bindtap="closeIssueModal">✕</text>
+    </view>
+
+    <view class="modal-body" wx:if="{{selectedUser}}">
+      <!-- 用户信息 -->
+      <view class="issue-user">
+        <view class="user-avatar gradient-pink">
+          <text>{{selectedUser.name[0]}}</text>
+        </view>
+        <view class="user-info">
+          <view class="user-name">{{selectedUser.name}}</view>
+          <view class="user-balance">当前余额：{{selectedUser.balance}} 课时</view>
+        </view>
+      </view>
+
+      <!-- 课时数量 -->
+      <view class="form-item">
+        <view class="form-label">发放数量</view>
+        <input
+          class="form-input"
+          type="number"
+          placeholder="请输入课时数"
+          value="{{issueCredits}}"
+          bindinput="onCreditsInput"
+        />
+        <view class="quick-options">
+          <view class="quick-btn {{issueCredits === '5' ? 'active' : ''}}" bindtap="quickSelectCredits" data-credits="5">5课时</view>
+          <view class="quick-btn {{issueCredits === '10' ? 'active' : ''}}" bindtap="quickSelectCredits" data-credits="10">10课时</view>
+          <view class="quick-btn {{issueCredits === '20' ? 'active' : ''}}" bindtap="quickSelectCredits" data-credits="20">20课时</view>
+          <view class="quick-btn {{issueCredits === '50' ? 'active' : ''}}" bindtap="quickSelectCredits" data-credits="50">50课时</view>
+        </view>
+      </view>
+
+      <!-- 发放原因 -->
+      <view class="form-item">
+        <view class="form-label">发放原因</view>
+        <input
+          class="form-input"
+          placeholder="请输入发放原因"
+          value="{{issueReason}}"
+          bindinput="onReasonInput"
+        />
+        <view class="quick-options">
+          <view class="quick-btn reason {{issueReason === '线下付款' ? 'active' : ''}}" bindtap="quickSelectReason" data-reason="线下付款">线下付款</view>
+          <view class="quick-btn reason {{issueReason === '活动赠送' ? 'active' : ''}}" bindtap="quickSelectReason" data-reason="活动赠送">活动赠送</view>
+          <view class="quick-btn reason {{issueReason === '补偿课时' ? 'active' : ''}}" bindtap="quickSelectReason" data-reason="补偿课时">补偿课时</view>
+          <view class="quick-btn reason {{issueReason === '新人礼包' ? 'active' : ''}}" bindtap="quickSelectReason" data-reason="新人礼包">新人礼包</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <view class="modal-btn cancel" bindtap="closeIssueModal">取消</view>
+      <view class="modal-btn confirm" bindtap="confirmIssueCredits">确认发放</view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+</view>
