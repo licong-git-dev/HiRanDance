@@ -224,6 +224,51 @@ Happy燃舞是一款舞蹈课程预约服务小程序，为舞蹈爱好者提供
 
 ---
 
+## 协作工作流
+
+仓库地址：https://github.com/licong-git-dev/HiRanDance （branch: `main`）
+
+**双端同步流程**：
+
+```bash
+# 您电脑端（微信开发者工具机器）
+git clone https://github.com/licong-git-dev/HiRanDance.git
+# 用开发者工具打开/编辑 miniprogram/，改完:
+git add miniprogram/ && git commit -m "..." && git push
+
+# 服务器端
+cd /home/yake/HiRanDance && git pull
+```
+
+## 环境变量
+
+部署脚本（`deploy/*.py`、`deploy/full_deploy.sh`）的密钥已改为读环境变量。复制模板填入真实值后再使用：
+
+```bash
+cp deploy/.env.example deploy/.env
+# 编辑 deploy/.env 填入 SERVER_PASSWORD / WECHAT_APP_ID / WECHAT_APP_SECRET
+source deploy/.env && python deploy/auto_deploy.py
+```
+
+后端服务的环境变量见 `backend/.env.example`。
+
+## 安全：预提交钩子
+
+为防止以后再误提密钥/证书/Token，仓库提供本地钩子：
+
+```bash
+bash scripts/install-hooks.sh
+```
+
+安装后每次 `git commit` 会自动扫描：
+- `*.key` / `*.pem` / `.env*` 文件
+- PEM / OpenSSH / PGP 私钥头部
+- GitHub PAT (`ghp_*` / `gho_*`)、AWS Access Key、Google API Key
+
+确属误报时可 `git commit --no-verify` 跳过。
+
+---
+
 ## 联系方式
 
 - 微信公众平台: https://mp.weixin.qq.com
