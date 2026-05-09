@@ -4,6 +4,42 @@
   min-height: 100vh;
 }
 
+/* 下一节课 hero 卡片 */
+.next-class-hero {
+  position: relative;
+  padding: 28rpx 28rpx 24rpx;
+  border-radius: 24rpx;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 12rpx 40rpx rgba(236,72,153,0.25);
+}
+.next-class-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.18);
+  border-radius: 24rpx;
+  pointer-events: none;
+}
+.next-class-hero .nch-row { position: relative; display: flex; align-items: center; gap: 18rpx; }
+.next-class-hero .nch-emoji { font-size: 64rpx; line-height: 1; }
+.next-class-hero .nch-meta { flex: 1; min-width: 0; }
+.next-class-hero .nch-label { font-size: 22rpx; opacity: 0.85; letter-spacing: 2rpx; text-transform: uppercase; }
+.next-class-hero .nch-title { font-size: 32rpx; font-weight: 800; margin-top: 4rpx; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.next-class-hero .nch-sub { font-size: 22rpx; opacity: 0.92; margin-top: 4rpx; }
+.next-class-hero .nch-countdown {
+  position: relative;
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  font-weight: 800;
+  background: rgba(255,255,255,0.2);
+  border: 1rpx solid rgba(255,255,255,0.3);
+  border-radius: 999rpx;
+  padding: 12rpx 24rpx;
+  display: inline-block;
+  letter-spacing: 1rpx;
+}
+
 /* 统计卡片 */
 .stats-card {
   padding: 24rpx;

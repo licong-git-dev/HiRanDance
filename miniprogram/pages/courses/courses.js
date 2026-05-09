@@ -57,6 +57,33 @@ Page({
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`
   },
 
+  // 给排期附加稀缺/状态徽章
+  // 业务规则:
+  //   full     -> 已满员
+  //   tight    -> 名额 <= 3 (制造紧迫感, 推动下单)
+  //   almost   -> 已订满 70% 以上但还有 >3 个位
+  //   new      -> 当前预约人数 0 (新课冷启动, 引导首单)
+  //   normal   -> 默认无徽章
+  attachBadges(item) {
+    const cur = Number(item.current_count || 0)
+    const max = Number(item.max_capacity || 0) || 1
+    const remaining = Math.max(0, max - cur)
+    const ratio = cur / max
+
+    let badge = null
+    if (cur >= max) {
+      badge = { type: 'full', text: '已满', tone: 'gray' }
+    } else if (remaining <= 3) {
+      badge = { type: 'tight', text: `仅剩 ${remaining} 位`, tone: 'red' }
+    } else if (ratio >= 0.7) {
+      badge = { type: 'almost', text: '即将满员', tone: 'orange' }
+    } else if (cur === 0) {
+      badge = { type: 'new', text: '抢首位', tone: 'blue' }
+    }
+
+    return { ...item, remaining, badge }
+  },
+
   onTypeChange(e) {
     this.setData({ courseType: e.currentTarget.dataset.type })
   },
@@ -75,24 +102,27 @@ Page({
 
       const result = await app.request({ url: '/courses/schedules/available', method: 'GET', data: params })
       const raw = Array.isArray(result) ? result : (result.list || [])
-      const processed = raw.map(s => ({
-        ...s,
-        id: s._id || s.id,
-        current_count: s.current_count !== undefined ? s.current_count : (s.currentBookings || 0),
-        max_capacity: s.max_capacity !== undefined ? s.max_capacity : (s.maxCapacity || 20),
-        timeRange: util.formatTimeRange(s.start_time || s.startTime, s.end_time || s.endTime),
-        location: s.location || '舞蹈室',
-        course: s.course || {
-          title: s.courseTitle || s.title || '',
-          icon: s.courseIcon || s.icon || '💃',
-          instructor: s.teacherName || s.instructor || '',
-          difficulty: s.difficulty || 'entry',
-          category: s.category || '',
-          credits: s.credits || 1,
-          tags_list: s.tags ? s.tags.split(',') : [],
-          gradientClass: s.gradientClass || 'gradient-pink'
+      const processed = raw.map(s => {
+        const item = {
+          ...s,
+          id: s._id || s.id,
+          current_count: s.current_count !== undefined ? s.current_count : (s.currentBookings || 0),
+          max_capacity: s.max_capacity !== undefined ? s.max_capacity : (s.maxCapacity || 20),
+          timeRange: util.formatTimeRange(s.start_time || s.startTime, s.end_time || s.endTime),
+          location: s.location || '舞蹈室',
+          course: s.course || {
+            title: s.courseTitle || s.title || '',
+            icon: s.courseIcon || s.icon || '💃',
+            instructor: s.teacherName || s.instructor || '',
+            difficulty: s.difficulty || 'entry',
+            category: s.category || '',
+            credits: s.credits || 1,
+            tags_list: s.tags ? s.tags.split(',') : [],
+            gradientClass: s.gradientClass || 'gradient-pink'
+          }
         }
-      }))
+        return this.attachBadges(item)
+      })
       this.setData({ schedules: processed, loading: false })
     } catch (e) {
       this.setData({ loading: false })
@@ -115,7 +145,7 @@ Page({
       const kw = this.data.searchKeyword.toLowerCase()
       filtered = filtered.filter(s => s.course.title.toLowerCase().includes(kw) || s.course.instructor.toLowerCase().includes(kw))
     }
-    this.setData({ schedules: filtered })
+    this.setData({ schedules: filtered.map(s => this.attachBadges(s)) })
   },
 
   onCategoryChange(e) {

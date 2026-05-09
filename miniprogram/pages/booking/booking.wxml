@@ -81,9 +81,12 @@
         </view>
       </view>
     </view>
-    <view class="balance-warning" wx:if="{{userBalance < (schedule.course.credits || 1)}}">
-      <text class="icon-xs">⚠️</text>
-      <text>课时不足，请联系老师添加课时</text>
+    <view class="balance-warning balance-warning-clickable" wx:if="{{userBalance < (schedule.course.credits || 1)}}" bindtap="goCharge">
+      <view class="bw-left">
+        <text class="icon-xs">⚠️</text>
+        <text>课时不足，点击前往购买</text>
+      </view>
+      <text class="bw-arrow">›</text>
     </view>
     <view class="balance-ok" wx:else>
       <text class="icon-xs">✅</text>
@@ -91,28 +94,50 @@
     </view>
   </view>
 
-  <!-- 温馨提示 -->
+  <!-- 取消政策（独立强调） -->
+  <view class="policy-card card mx-4 mt-4">
+    <view class="section-header">
+      <text class="section-icon">🕒</text>
+      <text class="text-white font-bold">取消政策</text>
+    </view>
+    <view class="policy-list">
+      <view class="policy-row policy-ok">
+        <text class="policy-time">课前 ≥ 2 小时</text>
+        <text class="policy-effect">免费取消，全额返还课时</text>
+      </view>
+      <view class="policy-row policy-warn">
+        <text class="policy-time">课前 &lt; 2 小时</text>
+        <text class="policy-effect">无法取消，课时扣除</text>
+      </view>
+      <view class="policy-row policy-bad">
+        <text class="policy-time">迟到 &gt; 15 分钟</text>
+        <text class="policy-effect">视为放弃本次课程</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 上课须知（行动清单）-->
   <view class="tips-card card mx-4 mt-4">
     <view class="section-header">
       <text class="section-icon">💡</text>
-      <text class="text-white font-bold">温馨提示</text>
+      <text class="text-white font-bold">上课须知</text>
     </view>
     <view class="tips-list">
       <view class="tip-item">
-        <text class="tip-dot">•</text>
-        <text>请提前15分钟到达教室，做好热身准备</text>
+        <text class="tip-dot tip-dot-strong">⏰</text>
+        <text>提前 <text class="tip-em">15 分钟</text> 到馆，更衣 + 自行热身</text>
       </view>
       <view class="tip-item">
-        <text class="tip-dot">•</text>
-        <text>请穿着舒适的运动服装和舞蹈鞋</text>
+        <text class="tip-dot tip-dot-strong">👕</text>
+        <text>穿着：宽松运动服 + 干净的室内舞蹈鞋（避免黑底鞋）</text>
       </view>
       <view class="tip-item">
-        <text class="tip-dot">•</text>
-        <text>如需取消预约，请提前2小时操作</text>
+        <text class="tip-dot tip-dot-strong">🎒</text>
+        <text>建议带：保温水壶、毛巾、换洗 T 恤</text>
       </view>
-      <view class="tip-item">
-        <text class="tip-dot">•</text>
-        <text>迟到超过15分钟将视为放弃本次课程</text>
+      <view class="tip-item tip-newcomer">
+        <text class="tip-dot tip-dot-strong">🆕</text>
+        <text>第一次上课？到前台报「{{schedule.course.title || '课程名'}}」+ 您的微信昵称即可</text>
       </view>
     </view>
   </view>

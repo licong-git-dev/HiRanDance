@@ -1,5 +1,18 @@
 <!--pages/my-bookings/my-bookings.wxml-->
 <view class="page-my-bookings">
+  <!-- 下一节课 倒计时 (hero) -->
+  <view class="next-class-hero card mx-4 mt-4 {{nextClass.gradientClass || 'gradient-pink'}}" wx:if="{{nextClass}}">
+    <view class="nch-row">
+      <text class="nch-emoji">{{nextClass.icon || '💃'}}</text>
+      <view class="nch-meta">
+        <view class="nch-label">下一节课</view>
+        <view class="nch-title">{{nextClass.course_title}}</view>
+        <view class="nch-sub">{{nextClass.friendlyDate}} · {{nextClass.schedule_time}} · {{nextClass.location}}</view>
+      </view>
+    </view>
+    <view class="nch-countdown" wx:if="{{nextClassCountdown}}">{{nextClassCountdown}}</view>
+  </view>
+
   <!-- 统计卡片 -->
   <view class="stats-card card mx-4 mt-4">
     <view class="stats-header">
@@ -59,7 +72,7 @@
     </view>
     <text class="empty-title">{{currentTab === 'upcoming' ? '暂无待上课程' : currentTab === 'completed' ? '还没有完成的课程' : '没有取消记录'}}</text>
     <text class="empty-desc">{{currentTab === 'upcoming' ? '快去预约一节舞蹈课吧！' : currentTab === 'completed' ? '完成课程后会在这里显示' : '希望您不会需要取消课程'}}</text>
-    <button class="btn btn-primary btn-md mt-4" bindtap="goToCourseDetail" wx:if="{{currentTab === 'upcoming'}}">去预约课程</button>
+    <button class="btn btn-primary btn-md mt-4" bindtap="goToCoursesTab" wx:if="{{currentTab === 'upcoming'}}">去预约课程</button>
   </view>
 
   <!-- 预约列表 -->

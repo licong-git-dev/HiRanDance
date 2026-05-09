@@ -92,6 +92,10 @@ Page({
     this.setData({ userBalance: userInfo.balance || 0 })
   },
 
+  goCharge() {
+    wx.navigateTo({ url: '/pages/credits/credits?tab=packages' })
+  },
+
   async confirmBooking() {
     if (!app.checkLogin()) {
       util.showError('请先登录')

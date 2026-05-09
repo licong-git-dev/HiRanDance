@@ -223,6 +223,34 @@
   margin-top: 12rpx;
 }
 
+.balance-warning-clickable {
+  justify-content: space-between;
+  border: 1rpx solid rgba(239, 68, 68, 0.35);
+}
+.balance-warning-clickable .bw-left { display: flex; align-items: center; gap: 8rpx; }
+.balance-warning-clickable .bw-arrow { font-size: 32rpx; line-height: 1; opacity: 0.7; }
+.balance-warning-clickable:active { background: rgba(239, 68, 68, 0.2); }
+
+/* 取消政策卡片 */
+.policy-card { padding: 24rpx; }
+.policy-list { display: flex; flex-direction: column; gap: 12rpx; margin-top: 4rpx; }
+.policy-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+.policy-row .policy-time { font-weight: 700; }
+.policy-row .policy-effect { color: #cbd5e1; }
+.policy-ok   { background: rgba(16,185,129,0.1); }
+.policy-ok   .policy-time   { color: #10b981; }
+.policy-warn { background: rgba(249,115,22,0.1); }
+.policy-warn .policy-time   { color: #f97316; }
+.policy-bad  { background: rgba(239,68,68,0.1); }
+.policy-bad  .policy-time   { color: #ef4444; }
+
 .balance-ok {
   display: flex;
   align-items: center;
@@ -259,6 +287,10 @@
   color: #ec4899;
   font-weight: bold;
 }
+
+.tip-dot-strong { font-size: 28rpx; line-height: 1; flex-shrink: 0; }
+.tip-em { color: #f59e0b; font-weight: 700; }
+.tip-newcomer { background: rgba(56,189,248,0.08); padding: 12rpx 14rpx; border-radius: 10rpx; border-left: 3rpx solid #38bdf8; }
 
 /* 底部栏 */
 .bottom-bar {

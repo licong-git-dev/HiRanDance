@@ -12,6 +12,9 @@ Page({
     ],
     bookings: [],
     allBookings: [],
+    nextClass: null,           // 最近的一节即将到来的课
+    nextClassCountdown: '',    // "距开课 2 天 4 小时" / "今天 开课"
+    countdownTimer: null,
     stats: {
       upcoming: 0,
       completed: 0,
@@ -38,6 +41,16 @@ Page({
   onUnload() {
     if (this.data.checkinTimer) {
       clearInterval(this.data.checkinTimer)
+    }
+    if (this.data.countdownTimer) {
+      clearInterval(this.data.countdownTimer)
+    }
+  },
+
+  onHide() {
+    if (this.data.countdownTimer) {
+      clearInterval(this.data.countdownTimer)
+      this.setData({ countdownTimer: null })
     }
   },
 
@@ -243,13 +256,78 @@ Page({
       totalClasses: bookings.filter(b => b.status === 'completed').length
     }
 
+    // 找到最近的一节即将到来的课
+    const now = Date.now()
+    const upcomingSorted = bookings
+      .filter(b => b.status === 'confirmed' && b.schedule_date && b.schedule_time)
+      .map(b => ({ ...b, _startMs: this.parseStartTime(b) }))
+      .filter(b => b._startMs && b._startMs > now - 30 * 60 * 1000) // 已开课但未超过30分钟也算
+      .sort((a, b) => a._startMs - b._startMs)
+
+    const nextClass = upcomingSorted[0] || null
+
     this.setData({
       allBookings: bookings,
       stats,
+      nextClass,
       loading: false
     })
 
     this.filterBookings(this.data.currentTab)
+    this.refreshCountdown()
+    this.startCountdownTimer()
+  },
+
+  // 解析 schedule_date + schedule_time 起始时刻为毫秒
+  parseStartTime(b) {
+    try {
+      const startStr = (b.schedule_time || '').split(' - ')[0].trim()
+      if (!startStr || !b.schedule_date) return null
+      const dt = new Date(`${b.schedule_date}T${startStr}:00`)
+      const ms = dt.getTime()
+      return Number.isNaN(ms) ? null : ms
+    } catch (e) {
+      return null
+    }
+  },
+
+  refreshCountdown() {
+    const next = this.data.nextClass
+    if (!next || !next._startMs) {
+      if (this.data.nextClassCountdown) this.setData({ nextClassCountdown: '' })
+      return
+    }
+    const diffMs = next._startMs - Date.now()
+    let text = ''
+    if (diffMs <= 0) {
+      const overdueMin = Math.floor(-diffMs / 60000)
+      text = overdueMin <= 15 ? `已开课 ${overdueMin} 分钟，请尽快到达` : '本节课已开始'
+    } else {
+      const totalMin = Math.floor(diffMs / 60000)
+      const days = Math.floor(totalMin / 1440)
+      const hours = Math.floor((totalMin % 1440) / 60)
+      const mins = totalMin % 60
+      if (days >= 1) {
+        text = `距开课 ${days} 天 ${hours} 小时`
+      } else if (hours >= 1) {
+        text = `距开课 ${hours} 小时 ${mins} 分钟`
+      } else {
+        text = `距开课 ${mins} 分钟，准备出发`
+      }
+    }
+    if (text !== this.data.nextClassCountdown) {
+      this.setData({ nextClassCountdown: text })
+    }
+  },
+
+  startCountdownTimer() {
+    if (this.data.countdownTimer) return
+    const timer = setInterval(() => this.refreshCountdown(), 60 * 1000)
+    this.setData({ countdownTimer: timer })
+  },
+
+  goToCoursesTab() {
+    wx.switchTab({ url: '/pages/courses/courses' })
   },
 
   async cancelBooking(e) {
