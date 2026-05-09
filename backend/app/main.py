@@ -3,13 +3,29 @@ Hi~燃舞舞 后端 API 服务
 
 FastAPI 应用主入口
 """
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+import logging
 from contextlib import asynccontextmanager
 
-from app.core.config import settings
-from app.core.database import engine, Base
+from fastapi import FastAPI
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
 from app.api import api_router
+from app.core.config import settings
+from app.core.database import Base, engine
+from app.core.errors import (
+    http_exception_handler,
+    unhandled_exception_handler,
+    validation_exception_handler,
+)
+from app.core.middleware import AccessLogMiddleware, RequestIDMiddleware
+
+logging.basicConfig(
+    level=logging.INFO if not settings.DEBUG else logging.DEBUG,
+    format="%(asctime)s %(levelname)s %(name)s %(message)s",
+)
 
 
 @asynccontextmanager
@@ -46,14 +62,35 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# CORS 配置
+# 中间件（注册顺序很重要：从下往上执行，所以 RequestID 应在最外层）
+app.add_middleware(AccessLogMiddleware)
+app.add_middleware(RequestIDMiddleware)
+
+# CORS 配置：DEBUG 时允许所有来源；生产仅允许已知域名
+if settings.DEBUG:
+    _cors_origins: list[str] = ["*"]
+    _cors_allow_credentials = False  # allow_origins=["*"] 时不能开 credentials
+else:
+    _cors_origins = [
+        "https://my-coco-app.com",
+        "https://www.my-coco-app.com",
+        "https://servicewechat.com",  # 微信小程序运行时
+    ]
+    _cors_allow_credentials = True
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # 生产环境应该限制具体域名
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=_cors_origins,
+    allow_credentials=_cors_allow_credentials,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
+    expose_headers=["X-Request-ID"],
 )
+
+# 统一异常处理
+app.add_exception_handler(StarletteHTTPException, http_exception_handler)
+app.add_exception_handler(RequestValidationError, validation_exception_handler)
+app.add_exception_handler(Exception, unhandled_exception_handler)
 
 # 注册路由
 app.include_router(api_router)
@@ -72,8 +109,31 @@ async def root():
 
 @app.get("/health", tags=["健康检查"])
 async def health_check():
-    """健康检查接口"""
-    return {"status": "healthy"}
+    """健康检查接口（liveness probe，无副作用）"""
+    return {"status": "healthy", "version": settings.APP_VERSION}
+
+
+@app.get("/health/ready", tags=["健康检查"])
+async def readiness_check():
+    """就绪检查（readiness probe）：验证 DB 可达。
+
+    返回 200 表示能正常服务流量；503 表示依赖未就绪。
+    """
+    from fastapi import HTTPException
+
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        db_ok = True
+        db_error: str | None = None
+    except Exception as e:
+        db_ok = False
+        db_error = str(e)
+
+    if not db_ok:
+        raise HTTPException(status_code=503, detail=f"DB unreachable: {db_error}")
+
+    return {"status": "ready", "database": "ok", "version": settings.APP_VERSION}
 
 
 async def init_sample_data():
